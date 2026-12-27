@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Special</title>
-<meta name="claude:search" content="Special is a private couples app prototype. It opens from a fake search bar when you type a secret code, then offers chat, notes, reminders, a shared photo album, love games, and a video call screen with heart effects. Similar to a private WhatsApp for two.">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#fff7f9;--card:#fff;--tx:#2a1620;--mu:#8a6b77;--pk:#e6477a;--pk2:#ff8fb1;--br:#f3d6df;--me:#e6477a;--her:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -150,12 +150,18 @@ header button{margin-left:7px;font-size:19px}header .gg{font:700 21px Arial,sans
 <div id="call"><video id="cv" autoplay playsinline muted></video><div id="cn"><div style="font-size:60px">💞</div><div id="cname"></div><div class="mu" id="cst" style="color:#fff9"></div></div>
 <div id="fxh">double-tap ❤️ · two fingers 😘 · swipe up 🌹 · shake 🎉</div><div id="fxbar"></div><div class="ctl"><button id="fxb" title="Heart effect">💗</button><button id="fx2" title="Sparkles">✨</button><button class="end" id="endc">📵</button></div></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Astute — Supabase config (publishable key, safe in client; RLS protects data) */
+const SUPABASE_URL='https://kbgrvwggrfumxtjaogko.supabase.co';
+const SUPABASE_KEY='sb_publishable_PHbcRLxIRKyC-w8-VEoqGQ_yuSV8VIB';
+</script>
 <script>
 var $=function(i){return document.getElementById(i)};
 var S={};
 function ld(k,d){try{var v=localStorage.getItem('sp_'+k);return v?JSON.parse(v):d}catch(e){return d}}
 function sv(k,v){try{localStorage.setItem('sp_'+k,JSON.stringify(v))}catch(e){}}
-var code=ld('code','special143'),names=ld('names',['Me','Her']),icon=ld('icon','💖'),who=0;
+var code=ld('code','111'),names=ld('names',['Me','Her']),icon=ld('icon','💖'),who=0;
 var msgs=ld('msgs',[{w:1,t:'Hey you ❤️ welcome to our little secret place.',d:Date.now()}]);
 var notes=ld('notes',[]),rems=ld('rems',[]),pics=ld('pics',[]),start=ld('start','');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -283,10 +289,10 @@ var DB=null,UID=null,ME=null,CH=null,PT=null,inc=[],out=[],u1=[],u2=[],sk='';
 function frs(){var m={};inc.concat(out).forEach(function(r){if(r.status==='accepted')m[r.from===ME?r.to:r.from]=1});return Object.keys(m)}
 function setView(){$('chatv').style.display=(CH||!DB)?'flex':'none';$('who').style.display=CH?'none':''}
 function render(){var k=!DB?'off':!ME?'claim':CH?'chat':'ready';if(k!==sk){sk=k;var h='';
- if(k==='off')h='<div class="card"><h3>Chat is local right now</h3><div class="mu">You are not signed in to claude.ai in this view, so nothing here reaches another phone. To chat with her: open this page signed in to claude.ai, share it with her as an editor (she needs a free claude.ai account too), then you each pick a username here, search each other, send a request and accept it.</div></div>';
- else if(k==='claim')h='<div class="card"><h3>Pick your username</h3><div class="mu">Lowercase letters, numbers and _ only. This is how your person finds you.</div><div class="row"><input id="un" placeholder="username" maxlength="20"><button class="btn" data-a="claim">Claim</button></div><div class="mu" id="pm"></div></div>';
+ if(k==='off')h='<div class="card"><h3>Chat setup pending</h3><div class="mu">Real chat is not switched on yet. Everything else works on this phone only.</div></div>';
+ else if(k==='claim')h='<div class="card"><h3>Your Astute account</h3><div class="mu">Pick a username (lowercase letters, numbers, _) and a 4-8 digit PIN. This is how your person finds you. New here? Create account. Coming back? Log in.</div><div class="row"><input id="un" placeholder="username" maxlength="20" autocomplete="username"></div><div class="row"><input id="pin" placeholder="PIN (4-8 digits)" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password"></div><div class="row"><button class="btn" data-a="login">Log in</button><button class="btn g" data-a="register">Create account</button></div><div class="mu" id="pm"></div></div>';
  else if(k==='chat')h='<div class="card" style="display:flex;justify-content:space-between;align-items:center"><b>💞 @'+esc(PT)+'</b><button class="btn g" data-a="back">Back</button></div>';
- else h='<div class="card"><b>@'+esc(ME)+'</b><div class="row"><input id="su" placeholder="Search a username"><button class="btn" data-a="find">Search</button></div><div id="sr" class="mu"></div></div><div id="plist"></div>';
+ else h='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>@'+esc(ME)+'</b><button class="btn g" data-a="logout">Log out</button></div><div class="row"><input id="su" placeholder="Search a username"><button class="btn" data-a="find">Search</button></div><div id="sr" class="mu"></div></div><div id="plist"></div>';
  $('pair').innerHTML=h}
  if(k==='ready')plist();setView()}
 function plist(){var h='',F=frs();
@@ -301,12 +307,19 @@ function listen(){u1.forEach(function(f){f()});u1=[];
  function mp2(s){return s.docs.map(function(d){var x=d.data();x.id=d.id;return x})}
  u1.push(DB.collection('requests').where('to','==',ME).onSnapshot(function(s){inc=mp2(s);render()},function(){}));
  u1.push(DB.collection('requests').where('from','==',ME).onSnapshot(function(s){out=mp2(s);render()},function(){}))}
-async function claim(){var v=$('un').value.trim().toLowerCase();var m=$('pm');if(!/^[a-z0-9_]{3,20}$/.test(v)){m.textContent='Use 3 to 20 lowercase letters, numbers or _.';return}
- var s=await DB.doc('usernames/'+v).get();if(s.exists&&s.data().uid!==UID){m.textContent='That username is taken.';return}
- await DB.doc('usernames/'+v).set({uid:UID});await DB.doc('profiles/'+UID).set({uname:v});ME=v;listen();render()}
+function authErr(x){var c=((x&&x.message)||'').toLowerCase();if(c.indexOf('already registered')>-1||c.indexOf('already exists')>-1)return 'That username is taken. Try another, or log in.';if(c.indexOf('invalid login')>-1)return 'Wrong username or PIN.';if(c.indexOf('email not confirmed')>-1)return 'Account created but sign-in is blocked. Tell Yash to switch off email confirmation.';if(c.indexOf('rate')>-1||c.indexOf('too many')>-1)return 'Too many tries. Wait a minute and try again.';if(c.indexOf('fetch')>-1||c.indexOf('network')>-1)return 'No internet. Check your connection.';return 'Something went wrong. Try again.'}
+async function doAuth(create){var v=$('un').value.trim().toLowerCase(),p=$('pin').value.trim(),m=$('pm');
+ if(!/^[a-z0-9_]{3,20}$/.test(v)){m.textContent='Username: 3 to 20 lowercase letters, numbers or _.';return}
+ if(!/^[0-9]{4,8}$/.test(p)){m.textContent='PIN must be 4 to 8 digits.';return}
+ m.textContent=create?'Creating your account…':'Logging in…';
+ try{var email=v+'@astute.app',pw='astute-'+p+'-secure',r;
+  if(create){r=await SB.auth.signUp({email:email,password:pw});if(r.error)throw r.error;
+   if(!r.data.session){m.textContent='Account created but sign-in is blocked. Tell Yash to switch off email confirmation.';return}}
+  else{r=await SB.auth.signInWithPassword({email:email,password:pw});if(r.error)throw r.error}
+ }catch(x){m.textContent=authErr(x)}}
 async function find(){var v=$('su').value.trim().toLowerCase().replace(/^@/,''),r=$('sr');if(!v)return;if(v===ME){r.textContent='That’s you 😄';return}
  if(!/^[a-z0-9_]{3,20}$/.test(v)){r.textContent='No one found.';return}
- var s=await DB.doc('usernames/'+v).get();if(!s.exists){r.textContent='No one found with @'+v;return}
+ var s=await SB.from('profiles').select('username').eq('username',v).maybeSingle();if(!s.data){r.textContent='No one found with @'+v;return}
  if(frs().indexOf(v)>-1){r.textContent='You are already connected with @'+v;return}
  if(out.some(function(x){return x.to===v&&x.status==='pending'})){r.textContent='Request already sent to @'+v;return}
  r.innerHTML='<div class="row" style="align-items:center"><b>@'+esc(v)+'</b><button class="btn" data-a="req" data-u="'+esc(v)+'">Send request</button></div>'}
@@ -318,7 +331,7 @@ function openChat(p){PT=p;CH=[ME,p].sort().join('-');names=[ME,p];u2.forEach(fun
  u2.push(DB.doc(b).onSnapshot(function(s){start=(s.exists&&s.data().start)||'';dp()},function(){}));render()}
 function closeChat(){CH=null;PT=null;u2.forEach(function(f){f()});u2=[];msgs=ld('msgs',[]);notes=ld('notes',[]);rems=ld('rems',[]);pics=ld('pics',[]);start=ld('start','');names=ld('names',['Me','Her']);dm();dn();dp();da();render()}
 $('pair').onclick=async function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
- try{if(a==='claim')await claim();else if(a==='find')await find();else if(a==='open')openChat(b.dataset.u);else if(a==='back')closeChat();
+ try{if(a==='login')await doAuth(false);else if(a==='register')await doAuth(true);else if(a==='logout'){closeChat();await SB.auth.signOut()}else if(a==='find')await find();else if(a==='open')openChat(b.dataset.u);else if(a==='back')closeChat();
  else if(a==='req'){await DB.doc('requests/'+ME+'-'+b.dataset.u).set({from:ME,to:b.dataset.u,status:'pending',ts:Date.now()});$('sr').textContent='Request sent ✨';burst('💌',5)}
  else if(a==='acc'){await DB.doc('requests/'+b.dataset.id).update({status:'accepted'});burst('💖',10)}
  else if(a==='dec')await DB.doc('requests/'+b.dataset.id).delete()}catch(x){var s=$('sr')||$('pm');if(s)s.textContent='Something went wrong. Make sure you have edit access to this page.'}};
@@ -333,31 +346,156 @@ $('ra').onclick=function(){var t=$('ri').value.trim(),d=$('rd').value;if(!t||!d)
 $('rl').onclick=function(e){var i=e.target.dataset.i;if(i==null)return;if(CH)DB.doc('chats/'+CH+'/rems/'+rems[i].id).delete();else{rems.splice(i,1);sv('rems',rems);dp()}};
 $('sd').onchange=function(){start=this.value;if(CH)DB.doc('chats/'+CH).set({start:start});else{sv('start',start);dp()}};
 $('ph').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),k=Math.min(1,520/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);var u=c.toDataURL('image/jpeg',.6);if(CH)DB.collection('chats/'+CH+'/pics').add({p:u,d:Date.now()});else{pics.unshift(u);sv('pics',pics);da()}};im.src=r.result};r.readAsDataURL(f);this.value=''};
-async function initDb(){try{if(!window.claude||!claude.use){render();return}var u=await claude.use('user'),d=await claude.use('db');if(!u||!d){render();return}UID=await u.id();if(!UID){render();return}DB=d;
- var p=await DB.doc('profiles/'+UID).get();if(p.exists){ME=p.data().uname;listen()}render()}catch(e){DB=null;render()}}
+
+/* ---- Supabase backend shim: keeps the original UI code working ---- */
+var SB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+function snap(rows){ return { docs: rows.map(function(r){ return { id:r.id, data:function(){ return r._d; } }; }) }; }
+function poll(fetchFn, cb){
+  var last = '', stop = false;
+  function tick(){
+    if (stop) return;
+    fetchFn().then(function(rows){
+      var j = JSON.stringify(rows);
+      if (j !== last){ last = j; cb(snap(rows)); }
+    }).catch(function(){});
+  }
+  tick();
+  var iv = setInterval(tick, 2500);
+  return function(){ stop = true; clearInterval(iv); };
+}
+function itemRows(couple, kind){
+  return SB.from('items').select('*').eq('couple_id', couple).eq('kind', kind)
+    .order('id', { ascending:false }).limit(100)
+    .then(function(r){
+      return (r.data || []).map(function(x){
+        var d = Object.assign({}, x.data); d.id = x.id;
+        return { id:x.id, _d:d };
+      });
+    });
+}
+function singleItem(couple, kind, cb){
+  return poll(
+    function(){ return itemRows(couple, kind).then(function(r){ return r.slice(0,1); }); },
+    function(s){
+      if (s.docs.length) cb({ exists:true, data:function(){ return s.docs[0].data(); } });
+      else cb({ exists:false, data:function(){ return {}; } });
+    }
+  );
+}
+function setSingle(couple, kind, o){
+  return SB.from('items').delete().eq('couple_id', couple).eq('kind', kind)
+    .then(function(){ return SB.from('items').insert({ couple_id:couple, kind:kind, data:o }); });
+}
+DB = {
+  collection: function(path){
+    var parts = path.split('/');
+    if (parts[0] === 'requests'){
+      return { where: function(f, op, v){
+        var col = (f === 'to') ? 'to_user' : 'from_user';
+        return { onSnapshot: function(cb){
+          return poll(function(){
+            return SB.from('requests').select('*').eq(col, v).then(function(r){
+              return (r.data || []).map(function(x){
+                return { id:x.id, _d:{ from:x.from_user, to:x.to_user, status:x.status, ts:x.ts } };
+              });
+            });
+          }, cb);
+        } };
+      } };
+    }
+    var couple = parts[1], sub = parts[2];
+    var q = {
+      orderBy: function(){ return q; },
+      limit: function(){ return q; },
+      onSnapshot: function(cb){
+        return poll(function(){
+          if (sub === 'msgs'){
+            return SB.from('messages').select('*').eq('couple_id', couple)
+              .order('ts', { ascending:true }).limit(300)
+              .then(function(r){
+                return (r.data || []).map(function(x){
+                  return { id:x.id, _d:{ f:x.sender, t:x.body, g:x.image || undefined, d:Number(x.ts) } };
+                });
+              });
+          }
+          return itemRows(couple, sub);
+        }, cb);
+      },
+      add: function(o){
+        if (sub === 'msgs'){
+          return SB.from('messages').insert({ couple_id:couple, sender:o.f, body:o.t || '', image:o.g || null, ts:o.d });
+        }
+        return SB.from('items').insert({ couple_id:couple, kind:sub, data:o });
+      }
+    };
+    return q;
+  },
+  doc: function(path){
+    var parts = path.split('/');
+    if (parts[0] === 'requests'){
+      var id = parts[1];
+      return {
+        set: function(o){ return SB.from('requests').upsert({ id:id, from_user:o.from, to_user:o.to, status:o.status, ts:o.ts }); },
+        update: function(o){ return SB.from('requests').update(o).eq('id', id); },
+        delete: function(){ return SB.from('requests').delete().eq('id', id); }
+      };
+    }
+    if (parts[0] === 'chats'){
+      var couple = parts[1];
+      if (parts.length === 2){
+        return {
+          set: function(o){ return setSingle(couple, 'start', o); },
+          onSnapshot: function(cb){ return singleItem(couple, 'start', cb); }
+        };
+      }
+      if (parts[2] === 'meta' || parts[2] === 'moods'){
+        var kind = (parts[2] === 'meta') ? ('meta_' + parts[3]) : ('mood_' + parts[3]);
+        return {
+          set: function(o){ return setSingle(couple, kind, o); },
+          onSnapshot: function(cb){ return singleItem(couple, kind, cb); }
+        };
+      }
+      return { delete: function(){ return SB.from('items').delete().eq('id', parts[3]); } };
+    }
+    return {
+      set: function(){ return Promise.resolve(); },
+      get: function(){ return Promise.resolve({ exists:false }); },
+      update: function(){ return Promise.resolve(); },
+      delete: function(){ return Promise.resolve(); }
+    };
+  }
+};
+function initDb(){
+  try {
+    SB.auth.onAuthStateChange(function(ev, session){
+      var user = session && session.user;
+      if (user){
+        UID = user.id; ME = (user.email || '').split('@')[0];
+        SB.from('profiles').upsert({ id:UID, username:ME }).then(function(){ listen(); });
+      } else {
+        UID = null; ME = null; CH = null; PT = null; inc = []; out = [];
+        u1.forEach(function(f){ f(); }); u1 = [];
+      }
+      sk = ''; render();
+    });
+  } catch(e){ render(); }
+}
 initDb();
+
 /* search-engine disguise */
 ['Fun facts about space','Quick dinner ideas','How do airplanes fly?','Cute date ideas'].forEach(function(q){var b=document.createElement('button');b.textContent=q;b.dataset.q=q;$('chips').appendChild(b)});
 $('chips').onclick=function(e){var q=e.target.dataset.q;if(q){$('q').value=q;trySearch()}};
 function paint(t,v){var r=$('res');r.textContent='';var d=document.createElement('div');d.className='ans';d.textContent=t;r.appendChild(d);var a=document.createElement('a');a.href='https://www.google.com/search?q='+encodeURIComponent(v);a.target='_blank';a.rel='noopener';a.textContent='Search the web for “'+v+'”';a.style.cssText='color:#6a8cff;font-size:14px';r.appendChild(a)}
-var smp=null;
 async function trySearch(){var v=$('q').value.trim();if(!v)return;
  if(v===code){$('lock').style.display='none';$('app').style.display='flex';$('q').value='';$('res').textContent='';draw();return}
- paint('Searching…',v);try{if(!smp)smp=await claude.use('sample')}catch(e){}
- if(!smp){paint('AI answers aren’t available in this view, but you can search the web below.',v);return}
- try{var o=await smp('You are Astute, a concise AI search assistant. Answer the query clearly in under 150 words, plain text, no markdown.\n\nQuery: '+v,{modelTier:'quick',cache:false,onText:function(x){paint(x.text,v)}});paint(o.text,v)}catch(e){paint('Couldn’t get an answer right now. Try again in a moment.',v)}}
+ paint('Here is what I found for “'+v+'” — tap below for full web results.',v)}
 $('go').onclick=trySearch;$('q').onkeydown=function(e){if(e.key==='Enter')trySearch()};
 /* Astute bubble inside the app */
-var ah=[],sm2=null;
 function amsg(c,t){var d=document.createElement('div');d.className=c;d.textContent=t;$('am').appendChild(d);$('am').scrollTop=1e6;return d}
 amsg('a','Hi, I’m Astute ✦ Ask me anything, even in the middle of a call.');
-async function ask(){var v=$('ai').value.trim();if(!v)return;$('ai').value='';amsg('u',v);var out=amsg('a','…');
- try{if(!sm2)sm2=await claude.use('sample')}catch(e){}
- if(!sm2){out.textContent='Astute isn’t available in this view.';return}
- ah.push({role:'user',content:v});var hh=ah.slice(-8);while(hh.length&&hh[0].role!=='user')hh.shift();
- var inst='You are Astute, a warm, concise AI helper inside a private couples app called Special. Answer in plain text under 120 words, no markdown headings.\n\n';
- var mm=hh.map(function(m,i){return{role:m.role,content:(i===0?inst:'')+m.content}});
- try{var o=await sm2(mm,{modelTier:'quick',cache:false,onText:function(x){out.textContent=x.text;$('am').scrollTop=1e6}});out.textContent=o.text;ah.push({role:'assistant',content:o.text})}catch(e){out.textContent='Astute is busy, try again in a moment.';ah.pop()}}
+async function ask(){var v=$('ai').value.trim();if(!v)return;$('ai').value='';amsg('u',v);
+ var ideas=['Plan a tiny surprise: her favourite snack + a handwritten note. Small beats grand.','Date idea: sunset walk, phones away, one question each.','Send a doodle instead of text. Tap the brush in chat and draw something silly.','Ask the question of the day on the Us tab, and answer honestly first.','Add one special moment today so future-you can relive it.'];
+ amsg('a',/date|idea|surprise|gift/i.test(v)?ideas[Math.floor(Math.random()*ideas.length)]:'I am your little helper inside Special. Ask me for a date idea, a surprise, or what to write to her.')}
 $('ast').onclick=function(){$('asp').classList.toggle('on')};$('asx').onclick=function(){$('asp').classList.remove('on')};
 $('asd').onclick=ask;$('ai').onkeydown=function(e){if(e.key==='Enter')ask()};
 var _d=draw,_l=lockNow;draw=function(){_d();$('ast').style.display='block'};lockNow=function(){_l();$('ast').style.display='none';$('asp').classList.remove('on')};
