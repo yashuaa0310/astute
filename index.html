@@ -604,4 +604,266 @@ var _d2=draw;draw=function(){_d2();hm();if(!ld('seen',0))ob(0)};
 function dn(){var t=td();$('nl').innerHTML=notes.map(function(n,i){var lk=n.u&&n.u>t;return '<div class="card"><button class="x" data-i="'+i+'">✕</button>'+(lk?'🔒 <b>Time capsule</b><div class="mu">Opens on '+esc(n.u)+'</div>':esc(n.t)+'<div class="mu">'+new Date(n.d).toLocaleDateString()+(n.u?' · 🔓 opened':'')+'</div>')+'</div>'}).join('')||'<p class="mu">No memories yet. Write your first one, or lock a letter for a future date 💌</p>'}
 $('na').onclick=function(){var v=$('ni').value.trim();if(!v)return;var u=$('nu').value,o={t:v,d:Date.now()};if(u)o.u=u;$('ni').value='';$('nu').value='';if(CH)DB.collection('chats/'+CH+'/notes').add(o);else{notes.unshift(o);sv('notes',notes);dn()}if(u)toast('Sealed until '+u+' 🔒')};
 hm();dn();
-</script></body></html>
+</script>
+<script>
+/* Astute real calls (WebRTC) v1 — signaling over Supabase Realtime broadcast,
+   one channel per couple: call:<couple_id>. STUN only (no TURN). */
+(function(){
+var ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]};
+var C={state:'idle',id:null,partner:null,video:false,role:null,pc:null,local:null,iceQ:[],outIce:[],iceTimer:null,timers:[],t0:0,durTimer:null,muted:false,camOff:false};
+var chans={},chanSig='';
+function later(fn,ms){var t=setTimeout(fn,ms);C.timers.push(t);return t}
+function clearTimers(){C.timers.forEach(clearTimeout);C.timers=[];if(C.durTimer){clearInterval(C.durTimer);C.durTimer=null}if(C.iceTimer){clearTimeout(C.iceTimer);C.iceTimer=null}}
+
+/* extra call UI, in the existing call screen's style */
+var callEl=$('call'),ctl=callEl.querySelector('.ctl');
+var rv=document.createElement('video');rv.id='rv';rv.autoplay=true;rv.playsInline=true;
+rv.style.cssText='display:none;transform:none;z-index:0';
+callEl.insertBefore(rv,callEl.firstChild);
+function mkBtn(id,emoji,title,bg){var b=document.createElement('button');b.id=id;b.textContent=emoji;b.title=title;if(bg)b.style.background=bg;b.style.display='none';return b}
+var muteB=mkBtn('muteb','🎤','Mute'),camB=mkBtn('camb','📷','Camera on/off');
+var accB=mkBtn('accc','✅','Accept','#2e9e4f'),decB=mkBtn('decc','❌','Decline','#e53935');
+ctl.insertBefore(muteB,$('endc'));ctl.insertBefore(camB,$('endc'));ctl.appendChild(accB);ctl.appendChild(decB);
+
+function status(t){$('cst').textContent=t}
+function ctlUI(){
+ var inc=C.state==='incoming',live=['outgoing','connecting','connected'].indexOf(C.state)>-1;
+ accB.style.display=inc?'':'none';decB.style.display=inc?'':'none';
+ $('endc').style.display=inc?'none':'';
+ $('fxb').style.display=inc?'none':'';$('fx2').style.display=inc?'none':'';
+ muteB.style.display=live?'':'none';
+ camB.style.display=(live&&C.video)?'':'none';
+ muteB.textContent=C.muted?'🔇':'🎤';camB.textContent=C.camOff?'🚫':'📷';
+}
+function showScreen(name){
+ callEl.style.display='flex';$('cname').textContent='@'+name;ctlUI();
+}
+function localPreview(){
+ var cv=$('cv');
+ if(C.video&&C.local&&C.local.getVideoTracks().length){
+  cv.srcObject=C.local;cv.style.display='block';
+  cv.style.cssText='display:block;position:absolute;inset:auto;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:104px;height:140px;object-fit:cover;border-radius:14px;transform:scaleX(-1);z-index:2;box-shadow:0 4px 18px rgba(0,0,0,.45)';
+ }else{cv.srcObject=null;cv.style.display='none';cv.style.cssText='display:none'}
+}
+function resetScreen(){
+ callEl.style.display='none';rv.srcObject=null;rv.style.display='none';
+ var cv=$('cv');cv.srcObject=null;cv.style.cssText='display:none';status('');
+}
+
+function syncChans(){
+ if(typeof SB==='undefined'||!ME){
+  Object.keys(chans).forEach(function(p){try{SB.removeChannel(chans[p])}catch(e){}});
+  chans={};chanSig='';return;
+ }
+ var partners=frs(),sig=partners.slice().sort().join(',');
+ if(sig===chanSig)return;chanSig=sig;
+ partners.forEach(function(p){
+  if(chans[p])return;
+  var cid=[ME,p].sort().join('-');
+  var ch=SB.channel('call:'+cid,{config:{broadcast:{self:false}}});
+  ch.on('broadcast',{event:'sig'},function(m){onSig(p,m.payload||{})});
+  ch.subscribe();chans[p]=ch;
+ });
+ Object.keys(chans).forEach(function(p){
+  if(partners.indexOf(p)<0){try{SB.removeChannel(chans[p])}catch(e){}delete chans[p]}
+ });
+}
+var _render=render;render=function(){_render();syncChans()};
+function sig(partner,payload){
+ payload.from=ME;payload.to=partner;
+ var ch=chans[partner];
+ if(ch)ch.send({type:'broadcast',event:'sig',payload:payload});
+}
+
+function getMedia(video){
+ var audio={echoCancellation:true,noiseSuppression:true};
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
+  return Promise.reject(new Error('no-media'));
+ if(!video)return navigator.mediaDevices.getUserMedia({audio:audio,video:false});
+ return navigator.mediaDevices.getUserMedia({audio:audio,video:{facingMode:'user'}})
+  .catch(function(){ /* camera blocked/unavailable: fall back to voice */
+   return navigator.mediaDevices.getUserMedia({audio:audio,video:false})
+    .then(function(s){C.video=false;toast('Camera unavailable — voice only 📞');return s});
+  });
+}
+
+function makePC(){
+ var pc=new RTCPeerConnection(ICE);C.pc=pc;
+ C.local.getTracks().forEach(function(t){pc.addTrack(t,C.local)});
+ pc.ontrack=function(e){
+  if(e.streams&&e.streams[0]){rv.srcObject=e.streams[0]}
+  else{var s=rv.srcObject||new MediaStream();s.addTrack(e.track);rv.srcObject=s}
+  rv.style.display=C.video?'block':'none';
+  if(rv.play)rv.play().catch(function(){});
+ };
+ pc.onicecandidate=function(e){
+  if(e.candidate){C.outIce.push(e.candidate.toJSON());
+   if(!C.iceTimer)C.iceTimer=setTimeout(flushIce,300);}
+  else flushIce();
+ };
+ pc.onconnectionstatechange=function(){
+  if(C.pc!==pc)return;
+  var s=pc.connectionState;
+  if(s==='connected'){
+   C.state='connected';ctlUI();
+   if(!C.t0){C.t0=Date.now();
+    C.durTimer=setInterval(function(){
+     var sec=Math.floor((Date.now()-C.t0)/1000);
+     status('Connected 💞 '+Math.floor(sec/60)+':'+('0'+sec%60).slice(-2));
+    },1000);}
+   status('Connected 💞');
+  }else if(s==='disconnected'){
+   status('Connection shaky…');
+   later(function(){if(C.pc===pc&&pc.connectionState==='disconnected')endCall(true,'Call dropped — network issue 📵')},8000);
+  }else if(s==='failed'){
+   endCall(true,'Couldn’t connect — this network may block calls 📵');
+  }
+ };
+ return pc;
+}
+function flushIce(){
+ if(C.iceTimer){clearTimeout(C.iceTimer);C.iceTimer=null}
+ if(!C.outIce.length||!C.partner)return;
+ var cands=C.outIce;C.outIce=[];
+ sig(C.partner,{t:'ice',id:C.id,cands:cands});
+}
+function addIce(cands){
+ (cands||[]).forEach(function(c){
+  if(C.pc&&C.pc.remoteDescription)C.pc.addIceCandidate(c).catch(function(){});
+  else C.iceQ.push(c);
+ });
+}
+function drainIce(){
+ var q=C.iceQ;C.iceQ=[];
+ q.forEach(function(c){if(C.pc)C.pc.addIceCandidate(c).catch(function(){})});
+}
+
+function cleanup(){
+ clearTimers();
+ if(C.pc){try{C.pc.close()}catch(e){}C.pc=null}
+ if(C.local){C.local.getTracks().forEach(function(t){t.stop()});C.local=null;stream=null}
+ C.state='idle';C.id=null;C.partner=null;C.role=null;C.iceQ=[];C.outIce=[];
+ C.t0=0;C.muted=false;C.camOff=false;
+ resetScreen();ctlUI();
+}
+function endCall(notify,msg){
+ if(C.state==='idle')return;
+ if(notify&&C.partner)sig(C.partner,{t:'end',id:C.id});
+ cleanup();
+ if(msg)toast(msg);
+}
+
+function startCallReal(video){
+ if(C.state!=='idle'){toast('Already on a call 💞');return}
+ if(!ME){toast('Log in and connect with your person first 💌');return}
+ var partner=PT;
+ if(!partner){var F=frs();if(F.length===1)partner=F[0]}
+ if(!partner){toast('Open your person’s chat first, then call 💌');return}
+ syncChans();
+ C.state='outgoing';C.role='caller';C.partner=partner;C.video=!!video;
+ C.id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ showScreen(partner);status(video?'Video calling…':'Calling…');
+ getMedia(video).then(function(s){
+  if(C.state!=='outgoing') {s.getTracks().forEach(function(t){t.stop()});return}
+  C.local=s;stream=s;localPreview();ctlUI();
+  var ring=function(){if(C.state==='outgoing')sig(partner,{t:'ring',id:C.id,video:C.video})};
+  ring();
+  var iv=setInterval(ring,4000);C.timers.push(iv);
+  later(function(){clearInterval(iv);
+   if(C.state==='outgoing')endCall(true,'No answer — they may not have Astute open 📵');
+  },45000);
+ }).catch(function(){
+  cleanup();toast('Mic permission needed for calls 🎤');
+ });
+}
+
+function onRing(partner,m){
+ if($('app').style.display!=='flex')return; /* stay hidden behind the cover */
+ if(C.state==='outgoing'&&C.partner===partner){
+  /* both called at once: lower username keeps calling */
+  if(ME<partner){sig(partner,{t:'busy',id:m.id});return}
+  endCall(false);
+ }
+ if(C.state!=='idle'){sig(partner,{t:'busy',id:m.id});return}
+ C.state='incoming';C.role='callee';C.partner=partner;C.id=m.id;C.video=!!m.video;
+ showScreen(partner);
+ status((C.video?'Incoming video call':'Incoming voice call')+' 💞');
+ if(navigator.vibrate)navigator.vibrate([200,100,200,100,200]);
+ var myId=m.id;
+ later(function(){
+  if(C.state==='incoming'&&C.id===myId){cleanup();toast('Missed call 📵')}
+ },45000);
+}
+
+function acceptCall(){
+ if(C.state!=='incoming')return;
+ var partner=C.partner,myId=C.id;
+ C.state='connecting';ctlUI();status('Connecting…');
+ getMedia(C.video).then(function(s){
+  if(C.id!==myId){s.getTracks().forEach(function(t){t.stop()});return}
+  C.local=s;stream=s;localPreview();ctlUI();
+  sig(partner,{t:'accept',id:myId});
+ }).catch(function(){
+  sig(partner,{t:'decline',id:myId,reason:'mic'});
+  cleanup();toast('Mic permission needed for calls 🎤');
+ });
+}
+function declineCall(){
+ if(C.state!=='incoming')return;
+ sig(C.partner,{t:'decline',id:C.id});
+ cleanup();
+}
+
+function onSig(partner,m){
+ if(m.from!==partner||m.to!==ME)return;
+ if(m.t==='ring'){onRing(partner,m);return}
+ if(!C.id||m.id!==C.id||C.partner!==partner)return;
+ if(m.t==='busy'){
+  if(C.state==='outgoing')endCall(false,'They’re on another call 📵');
+ }else if(m.t==='decline'){
+  if(C.state==='outgoing')endCall(false,m.reason==='mic'?'Their mic is blocked 🎤':'Call declined 📵');
+ }else if(m.t==='accept'){
+  if(C.state!=='outgoing'||!C.local)return;
+  C.state='connecting';ctlUI();status('Connecting…');
+  var pc=makePC();
+  pc.createOffer().then(function(o){return pc.setLocalDescription(o)})
+   .then(function(){sig(partner,{t:'offer',id:C.id,sdp:pc.localDescription.toJSON()})})
+   .catch(function(){endCall(true,'Couldn’t start the call 📵')});
+ }else if(m.t==='offer'){
+  if(C.state!=='connecting'||!C.local)return;
+  var pc2=makePC();
+  pc2.setRemoteDescription(m.sdp)
+   .then(function(){drainIce();return pc2.createAnswer()})
+   .then(function(a){return pc2.setLocalDescription(a)})
+   .then(function(){sig(partner,{t:'answer',id:C.id,sdp:pc2.localDescription.toJSON()})})
+   .catch(function(){endCall(true,'Couldn’t connect the call 📵')});
+ }else if(m.t==='answer'){
+  if(C.pc&&C.state==='connecting')
+   C.pc.setRemoteDescription(m.sdp).then(drainIce).catch(function(){});
+ }else if(m.t==='ice'){
+  addIce(m.cands);
+ }else if(m.t==='end'){
+  if(C.state==='incoming'){cleanup();toast('Missed call 📵')}
+  else endCall(false,'Call ended 📵');
+ }
+}
+
+startCall=startCallReal;
+$('endc').onclick=function(){endCall(true)};
+accB.onclick=acceptCall;
+decB.onclick=declineCall;
+muteB.onclick=function(){
+ if(!C.local)return;C.muted=!C.muted;
+ C.local.getAudioTracks().forEach(function(t){t.enabled=!C.muted});ctlUI();
+};
+camB.onclick=function(){
+ if(!C.local)return;C.camOff=!C.camOff;
+ C.local.getVideoTracks().forEach(function(t){t.enabled=!C.camOff});ctlUI();
+};
+var _lockNow=lockNow;
+lockNow=function(){if(C.state!=='idle')endCall(true);_lockNow()};
+window.AstuteCall={state:function(){return C.state},pc:function(){return C.pc}};
+syncChans();
+})();
+</script>
+</body></html>
