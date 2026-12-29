@@ -103,6 +103,39 @@ header button{margin-left:7px;font-size:19px}header .gg{font:700 21px Arial,sans
 .chip{display:inline-block;border-radius:14px;padding:4px 10px;background:var(--card);border:1px solid var(--br);font-size:13px;margin:0 4px 10px 0}
 #ob{display:none;position:fixed;inset:0;z-index:55;background:rgba(10,5,8,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px}#ob.on{display:flex}
 .obc{width:min(90vw,360px);background:#2a1520;color:#fff;border-radius:26px;padding:26px 22px;text-align:center}#obe{font-size:64px}.obc h2{margin:10px 0 6px}.obc p{opacity:.85;margin:0 0 14px}#obd{display:flex;gap:6px;justify-content:center;margin-bottom:16px}#obd i{width:8px;height:8px;border-radius:4px;background:#ffffff40}#obd i.on{width:22px;background:var(--pk)}
+/* modern icons + smoothness */
+svg.icn{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;pointer-events:none}
+header button{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:12px;transition:transform .18s ease,background .18s ease}
+header button:active{transform:scale(.88);background:#ffffff33}
+#nav button span{display:flex;justify-content:center;margin-bottom:2px}
+#nav button{transition:color .25s ease,transform .18s ease}
+#nav button:active{transform:scale(.92)}
+button{transition:transform .18s ease,background .18s ease,opacity .18s ease}
+.btn:active,.qa button:active,.chips button:active{transform:scale(.95)}
+main{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.tab.on{animation:tin .38s cubic-bezier(.22,.9,.28,1)}
+#asp.on{animation:sheet .38s cubic-bezier(.22,.9,.28,1)}
+@keyframes sheet{from{transform:translateY(46px);opacity:.4}}
+#wp.on{animation:sheet .38s cubic-bezier(.22,.9,.28,1)}
+#ast{touch-action:none;cursor:grab;transition:box-shadow .2s ease}
+#ast:active{cursor:grabbing}
+#call{transition:all .42s cubic-bezier(.22,.9,.28,1)}
+#call .ctl{flex-wrap:wrap;justify-content:center;max-width:96vw}
+#call .ctl button{display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .18s ease,background .18s ease}
+#call .ctl button:active{transform:scale(.88)}
+#call .ctl button.off{background:#e53935cc}
+#call.connected #cn{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;z-index:3;text-align:left;background:rgba(10,5,8,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:16px;padding:7px 12px}
+#call.connected #cn>div:first-child{display:none}
+#call.connected #cname{font-size:15px;font-weight:600}
+#call.mini{inset:auto;right:14px;bottom:calc(104px + env(safe-area-inset-bottom,0px));width:148px;height:204px;border-radius:22px;overflow:hidden;box-shadow:0 14px 38px rgba(0,0,0,.5);z-index:34}
+#call.mini #fxbar,#call.mini #fxh{display:none}
+#call.mini .ctl{bottom:8px;gap:6px}
+#call.mini .ctl button{width:36px;height:36px}
+#call.mini .ctl button svg.icn{width:17px;height:17px}
+#call.mini #cn{top:8px;left:8px;padding:4px 8px}
+#call.mini #cv{width:44px!important;height:58px!important;top:8px!important;right:8px!important}
+#wp{z-index:35}
+#gr{white-space:pre-wrap;font-size:14px;line-height:1.45;margin-top:8px;color:#fff}
 </style></head><body>
 
 <div id="bgl"><div id="bgm"></div></div><canvas id="fxc"></canvas>
@@ -113,7 +146,7 @@ header button{margin-left:7px;font-size:19px}header .gg{font:700 21px Arial,sans
 </div>
 
 <div id="app">
-<header><b id="ttl">💖 Special</b><span><button onclick="openWeb('yt')" title="YouTube"><svg width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="5" fill="#f00"/><path d="M10 5l7 4-7 4z" fill="#fff"/></svg></button><button onclick="openWeb('g')" title="Google"><span class="gg">G</span></button><button onclick="openDoodle()" title="Doodle">🖌️</button><button onclick="nextBg()" title="Change background">🎨</button><button onclick="startCall(true)" title="Video call">📹</button><button onclick="startCall(false)" title="Voice call">📞</button><button onclick="lockNow()" title="Lock">🔒</button></span></header>
+<header><b id="ttl">💖 Special</b><span><button onclick="openWeb('yt')" title="YouTube"><svg width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="5" fill="#f00"/><path d="M10 5l7 4-7 4z" fill="#fff"/></svg></button><button onclick="openWeb('g')" title="Google"><span class="gg">G</span></button><button onclick="openDoodle()" title="Doodle"><svg class="icn" viewBox="0 0 24 24"><path d="M14 5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg></button><button onclick="nextBg()" title="Change background"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c4 0 2-4 5-4"/></svg></button><button onclick="startCall(true)" title="Video call"><svg class="icn" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg></button><button onclick="startCall(false)" title="Voice call"><svg class="icn" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></button><button onclick="lockNow()" title="Lock"><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></span></header>
 <main>
 <section class="tab on" id="t-us"><div id="us"></div></section><section class="tab" id="t-chat"><div id="pair"></div><div id="chatv"><div class="msgs" id="msgs"></div>
 <div class="row"><button class="btn g" id="who">As: Me</button><button class="btn g" id="doo" title="Doodle">🖌️</button><input id="mi" placeholder="Type a message"><button class="btn" id="send">Send</button></div></div></section>
@@ -138,17 +171,17 @@ header button{margin-left:7px;font-size:19px}header .gg{font:700 21px Arial,sans
 <div class="card"><h3>Secret code</h3><div class="row"><input id="sc" placeholder="New secret code"><button class="btn" id="scs">Save</button></div></div>
 <div class="card"><h3>Names</h3><div class="row"><input id="n1" placeholder="Your name"><input id="n2" placeholder="Her name"></div><div class="row"><button class="btn" id="nsv">Save names</button></div></div></section>
 </main>
-<nav id="nav"><i id="pill"></i><button class="on" data-t="us"><span>🏠</span>Us</button><button data-t="chat"><span>💬</span>Chat</button><button data-t="plan"><span>📅</span>Moments</button><button data-t="album"><span>🖼️</span>Album</button><button data-t="play"><span>🎮</span>Play</button><button data-t="set"><span>⚙️</span>More</button></nav>
+<nav id="nav"><i id="pill"></i><button class="on" data-t="us"><span><svg class="icn" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3l8.5 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>Us</button><button data-t="chat"><span><svg class="icn" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span>Chat</button><button data-t="plan"><span><svg class="icn" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Moments</button><button data-t="album"><span><svg class="icn" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 3 3 3.5-3.5L20 17"/></svg></span>Album</button><button data-t="play"><span><svg class="icn" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11" r=".9" fill="currentColor"/><circle cx="18.2" cy="13.6" r=".9" fill="currentColor"/></svg></span>Play</button><button data-t="set"><span><svg class="icn" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>More</button></nav>
 </div>
 
 <button id="ast" title="Astute AI">✦</button>
 <div id="asp"><div class="ah"><b>✦ Astute</b><button id="asx">✕</button></div><div id="am"></div><div class="row"><input id="ai" placeholder="Ask Astute anything"><button class="btn" id="asd">Ask</button></div></div>
 <div id="dd"><div class="dt"><button class="btn g" id="dx">✕</button><b>Doodle</b><button class="btn" id="dsend">Send</button></div><canvas id="dc" width="480" height="640"></canvas><div class="dtools"><div id="dcol"></div><input type="range" id="dsz" min="2" max="26" value="6"><button class="btn g" id="dund">↩</button><button class="btn g" id="dclr">🗑</button></div></div>
-<div id="wp"><div class="ah2"><button data-w="yt" class="on">▶ YouTube</button><button data-w="g">G Google</button><button id="wx">✕</button></div><div id="w-yt"><div class="row"><input id="yi" placeholder="Paste a YouTube link, or type to search"><button class="btn" id="yg">Play</button></div><div id="yf"></div><a id="yo" target="_blank" rel="noopener">Open in YouTube ↗</a><label><input type="checkbox" id="ysh" checked> Share this video with my person</label></div><div id="w-g" style="display:none"><div class="row"><input id="gi" placeholder="Search Google"><button class="btn" id="gg">Search</button></div><div class="mu" style="color:#fffa">Google opens in a new tab.</div></div></div>
+<div id="wp"><div class="ah2"><button data-w="yt" class="on">▶ YouTube</button><button data-w="g">G Google</button><button id="wx">✕</button></div><div id="w-yt"><div class="row"><input id="yi" placeholder="Paste a YouTube link, or type to search"><button class="btn" id="yg">Play</button></div><div id="yf"></div><a id="yo" target="_blank" rel="noopener">Open in YouTube ↗</a><label><input type="checkbox" id="ysh" checked> Share this video with my person</label></div><div id="w-g" style="display:none"><div class="row"><input id="gi" placeholder="Search anything together"><button class="btn" id="gg">Search</button></div><div id="gr"></div><a id="go2" target="_blank" rel="noopener">Open in Google ↗</a></div></div>
 <div id="toast"></div><div id="lb"></div>
 <div id="ob"><div class="obc"><div id="obe">💞</div><h2 id="obt"></h2><p id="obp"></p><div id="obd"></div><button class="btn" id="obn">Next</button></div></div>
 <div id="call"><video id="cv" autoplay playsinline muted></video><div id="cn"><div style="font-size:60px">💞</div><div id="cname"></div><div class="mu" id="cst" style="color:#fff9"></div></div>
-<div id="fxh">double-tap ❤️ · two fingers 😘 · swipe up 🌹 · shake 🎉</div><div id="fxbar"></div><div class="ctl"><button id="fxb" title="Heart effect">💗</button><button id="fx2" title="Sparkles">✨</button><button class="end" id="endc">📵</button></div></div>
+<div id="fxh">double-tap ❤️ · two fingers 😘 · swipe up 🌹 · shake 🎉</div><div id="fxbar"></div><div class="ctl"><button id="fxb" title="Heart effect"><svg class="icn" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.5 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.9-8.5 10.9-8.5 10.9z"/></svg></button><button id="fx2" title="Sparkles"><svg class="icn" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button><button class="end" id="endc" title="End call"><span style="display:inline-flex;transform:rotate(135deg)"><svg class="icn" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span></button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -536,7 +569,19 @@ async function ask(){var v=$('ai').value.trim();if(!v)return;$('ai').value='';am
   wait.textContent=localBrain(v)||'I could not reach the AI service just now. Try again in a minute — meanwhile ask me for a date idea, a sorry message, or what to write to her.';
  }
  $('am').scrollTop=1e6;}
-$('ast').onclick=function(){$('asp').classList.toggle('on')};$('asx').onclick=function(){$('asp').classList.remove('on')};
+$('asx').onclick=function(){$('asp').classList.remove('on')};
+/* draggable Astute button — drag anywhere, tap to open */
+(function(){var b=$('ast'),pos=ld('astpos',null),drag=null;
+ function place(x,y){x=Math.max(6,Math.min(innerWidth-60,x));y=Math.max(6,Math.min(innerHeight-60,y));b.style.left=x+'px';b.style.top=y+'px';b.style.right='auto';b.style.bottom='auto';return{x:x,y:y}}
+ if(pos)place(pos.x,pos.y);
+ addEventListener('resize',function(){var r=b.getBoundingClientRect();if(b.style.left)place(r.left,r.top)});
+ b.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,l:b.getBoundingClientRect().left,t:b.getBoundingClientRect().top,moved:false};b.setPointerCapture(e.pointerId)});
+ b.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>7)drag.moved=true;if(drag.moved)place(drag.l+dx,drag.t+dy)});
+ b.addEventListener('pointerup',function(e){if(!drag)return;var was=drag.moved;drag=null;
+  if(was){var r=b.getBoundingClientRect();sv('astpos',{x:r.left,y:r.top})}
+  else $('asp').classList.toggle('on')});
+ b.addEventListener('pointercancel',function(){drag=null});
+})();
 $('asd').onclick=ask;$('ai').onkeydown=function(e){if(e.key==='Enter')ask()};
 var _d=draw,_l=lockNow;draw=function(){_d();$('ast').style.display='block'};lockNow=function(){_l();$('ast').style.display='none';$('asp').classList.remove('on')};
 /* doodle */
@@ -592,12 +637,25 @@ function ext(u){var a=document.createElement('a');a.href=u;a.target='_blank';a.r
 function openWeb(w){$('wp').classList.add('on');[].forEach.call($('wp').querySelectorAll('[data-w]'),function(b){b.classList.toggle('on',b.dataset.w===w)});$('w-yt').style.display=w==='yt'?'block':'none';$('w-g').style.display=w==='g'?'block':'none'}
 $('wp').onclick=function(e){var w=e.target.dataset.w;if(w)openWeb(w);if(e.target.id==='wx')$('wp').classList.remove('on')};
 function ytid(s){var m=s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(s)?s:'')}
-function loadVid(id){$('yf').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:8px"></iframe>';var a=$('yo');a.href='https://www.youtube.com/watch?v='+id;a.style.display='inline-block'}
-$('yg').onclick=function(){var v=$('yi').value.trim();if(!v)return;var id=ytid(v);if(!id){ext('https://www.youtube.com/results?search_query='+encodeURIComponent(v));return}
- loadVid(id);if(CH&&$('ysh').checked)DB.doc('chats/'+CH+'/meta/watch').set({v:id,by:ME,d:Date.now()})};
+var ytPlayer=null,ytId='',ytApplying=false,ytReady=false;
+function ytApi(cb){if(window.YT&&YT.Player)return cb();var old=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){if(old)old();cb()};if(!document.getElementById('ytapi')){var sc=document.createElement('script');sc.id='ytapi';sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}}
+function loadVid(id,startAt,playing){ytId=id;$('yf').innerHTML='<div id="ytp" style="width:100%;aspect-ratio:16/9;border-radius:12px;margin-top:8px;overflow:hidden"></div>';var a=$('yo');a.href='https://www.youtube.com/watch?v='+id;a.style.display='inline-block';
+ ytApi(function(){ytReady=false;ytPlayer=new YT.Player('ytp',{videoId:id,width:'100%',height:'100%',playerVars:{rel:0,playsinline:1,autoplay:playing?1:0,start:Math.floor(startAt||0)},events:{
+  onReady:function(e){ytReady=true;e.target.setVolume(100);if(playing)e.target.playVideo()},
+  onStateChange:function(e){if(ytApplying||!CH||!$('ysh').checked)return;if(e.data===1||e.data===2){DB.doc('chats/'+CH+'/meta/watch').set({v:ytId,by:ME,d:Date.now(),st:e.data,time:ytPlayer.getCurrentTime()})}}
+ }})})}
+$('yg').onclick=function(){var v=$('yi').value.trim();if(!v)return;var id=ytid(v);
+ if(!id){$('yf').innerHTML='<div style="color:#fff;padding:10px 2px">Paste a YouTube link to watch together in sync. Searching opens YouTube results — your call stays connected in Astute.</div>';ext('https://www.youtube.com/results?search_query='+encodeURIComponent(v));return}
+ loadVid(id,0,true);if(CH&&$('ysh').checked)DB.doc('chats/'+CH+'/meta/watch').set({v:id,by:ME,d:Date.now(),st:1,time:0})};
 $('yi').onkeydown=function(e){if(e.key==='Enter')$('yg').click()};
-$('gg').onclick=function(){var v=$('gi').value.trim();if(v)ext('https://www.google.com/search?q='+encodeURIComponent(v))};$('gi').onkeydown=function(e){if(e.key==='Enter')$('gg').click()};
-var _oc=openChat;openChat=function(p){_oc(p);var t0=Date.now();u2.push(DB.doc('chats/'+CH+'/meta/watch').onSnapshot(function(s){if(!s.exists)return;var x=s.data();if(x.by!==ME&&x.d>t0&&/^[A-Za-z0-9_-]{11}$/.test(x.v)){openWeb('yt');loadVid(x.v);toast('@'+x.by+' shared a video 🎬')}},function(){}))};
+$('gg').onclick=async function(){var v=$('gi').value.trim();if(!v)return;var a=$('go2');a.href='https://www.google.com/search?q='+encodeURIComponent(v);a.style.display='inline-block';$('gr').textContent='Searching…';
+ try{$('gr').textContent=await aiAsk(v,'You are Astute search. Answer the search query directly and helpfully in a few short paragraphs. Use simple language. If the user writes in Hinglish, reply in Hinglish.',[])}
+ catch(e){$('gr').textContent='Could not search inside Astute just now. Tap Open in Google below — your call stays connected in Astute.'}};
+$('gi').onkeydown=function(e){if(e.key==='Enter')$('gg').click()};
+var _oc=openChat;openChat=function(p){_oc(p);var t0=Date.now();u2.push(DB.doc('chats/'+CH+'/meta/watch').onSnapshot(function(s){if(!s.exists)return;var x=s.data();if(x.by===ME||x.d<=t0||!/^[A-Za-z0-9_-]{11}$/.test(x.v))return;
+ if(x.v!==ytId){openWeb('yt');loadVid(x.v,x.time||0,x.st===1);toast('@'+x.by+' shared a video 🎬')}
+ else if(ytPlayer&&ytReady){ytApplying=true;try{var cur=ytPlayer.getCurrentTime();if(Math.abs(cur-(x.time||0))>2.5)ytPlayer.seekTo(x.time||0,true);if(x.st===1)ytPlayer.playVideo();else if(x.st===2)ytPlayer.pauseVideo();ytPlayer.setVolume(100)}catch(e){}setTimeout(function(){ytApplying=false},900)}
+},function(){}))};
 /* more games */
 var WR=['Always know what I’m thinking or always know what I’m feeling?','Travel the world together or build our dream home?','Movie night in or dinner out?','Never argue again or always laugh together?','Live by the beach or in the mountains?','Relive our first date or skip to our wedding day?','Cook together every night or order food every night?','Dance in the rain or stargaze all night?','Share one hobby or each have our own?','Surprise gifts or handwritten letters?'];
 $('wb').onclick=function(){$('wq').textContent=WR[Math.floor(Math.random()*WR.length)]};
@@ -650,7 +708,7 @@ hm();dn();
    one channel per couple: call:<couple_id>. STUN only (no TURN). */
 (function(){
 var ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]};
-var C={state:'idle',id:null,partner:null,video:false,role:null,pc:null,local:null,iceQ:[],outIce:[],iceTimer:null,timers:[],t0:0,durTimer:null,muted:false,camOff:false};
+var C={state:'idle',id:null,partner:null,video:false,role:null,pc:null,local:null,iceQ:[],outIce:[],iceTimer:null,timers:[],t0:0,durTimer:null,muted:false,camOff:false,facing:'user',sharing:false,screenTrack:null};
 var chans={},chanSig='';
 function later(fn,ms){var t=setTimeout(fn,ms);C.timers.push(t);return t}
 function clearTimers(){C.timers.forEach(clearTimeout);C.timers=[];if(C.durTimer){clearInterval(C.durTimer);C.durTimer=null}if(C.iceTimer){clearTimeout(C.iceTimer);C.iceTimer=null}}
@@ -660,10 +718,19 @@ var callEl=$('call'),ctl=callEl.querySelector('.ctl');
 var rv=document.createElement('video');rv.id='rv';rv.autoplay=true;rv.playsInline=true;
 rv.style.cssText='display:none;transform:none;z-index:0';
 callEl.insertBefore(rv,callEl.firstChild);
-function mkBtn(id,emoji,title,bg){var b=document.createElement('button');b.id=id;b.textContent=emoji;b.title=title;if(bg)b.style.background=bg;b.style.display='none';return b}
-var muteB=mkBtn('muteb','🎤','Mute'),camB=mkBtn('camb','📷','Camera on/off');
-var accB=mkBtn('accc','✅','Accept','#2e9e4f'),decB=mkBtn('decc','❌','Decline','#e53935');
-ctl.insertBefore(muteB,$('endc'));ctl.insertBefore(camB,$('endc'));ctl.appendChild(accB);ctl.appendChild(decB);
+function icn(p){return '<svg class="icn" viewBox="0 0 24 24">'+p+'</svg>'}
+function mkBtn(id,html,title,bg){var b=document.createElement('button');b.id=id;b.innerHTML=html;b.title=title;if(bg)b.style.background=bg;b.style.display='none';return b}
+var muteB=mkBtn('muteb',icn('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),'Mute');
+var camB=mkBtn('camb',icn('<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/>'),'Camera on/off');
+var flipB=mkBtn('flipb',icn('<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/>'),'Switch camera');
+var shareB=mkBtn('shareb',icn('<rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M12 14V8M9 10.5 12 7.5l3 3M9 21h6"/>'),'Share screen');
+var watchB=mkBtn('watchb',icn('<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>'),'Watch / search together');
+var remB=mkBtn('remb',icn('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>'),'Add reminder');
+var miniB=mkBtn('minib',icn('<path d="m5 9 7 7 7-7"/>'),'Minimize call');
+var accB=mkBtn('accc',icn('<path d="m4.5 12.5 5 5 10-11"/>'),'Accept','#2e9e4f');
+var decB=mkBtn('decc',icn('<path d="M6 6l12 12M18 6 6 18"/>'),'Decline','#e53935');
+[miniB,muteB,camB,flipB,shareB,watchB,remB].forEach(function(b){ctl.insertBefore(b,$('endc'))});
+ctl.appendChild(accB);ctl.appendChild(decB);
 
 function status(t){$('cst').textContent=t}
 function ctlUI(){
@@ -673,7 +740,13 @@ function ctlUI(){
  $('fxb').style.display=inc?'none':'';$('fx2').style.display=inc?'none':'';
  muteB.style.display=live?'':'none';
  camB.style.display=(live&&C.video)?'':'none';
- muteB.textContent=C.muted?'🔇':'🎤';camB.textContent=C.camOff?'🚫':'📷';
+ flipB.style.display=(live&&C.video)?'':'none';
+ shareB.style.display=(live&&C.video)?'':'none';
+ watchB.style.display=live?'':'none';
+ remB.style.display=live?'':'none';
+ miniB.style.display=live?'':'none';
+ muteB.classList.toggle('off',C.muted);camB.classList.toggle('off',C.camOff);
+ shareB.classList.toggle('off',!!C.sharing);
 }
 function showScreen(name){
  callEl.style.display='flex';$('cname').textContent='@'+name;ctlUI();
@@ -682,10 +755,11 @@ function localPreview(){
  var cv=$('cv');
  if(C.video&&C.local&&C.local.getVideoTracks().length){
   cv.srcObject=C.local;cv.style.display='block';
-  cv.style.cssText='display:block;position:absolute;inset:auto;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:104px;height:140px;object-fit:cover;border-radius:14px;transform:scaleX(-1);z-index:2;box-shadow:0 4px 18px rgba(0,0,0,.45)';
+  cv.style.cssText='display:block;position:absolute;inset:auto;top:calc(16px + env(safe-area-inset-top,0px));right:16px;width:104px;height:140px;object-fit:cover;border-radius:14px;transform:'+(C.facing==='user'?'scaleX(-1)':'none')+';z-index:2;box-shadow:0 4px 18px rgba(0,0,0,.45)';
  }else{cv.srcObject=null;cv.style.display='none';cv.style.cssText='display:none'}
 }
 function resetScreen(){
+ callEl.classList.remove('mini','connected');
  callEl.style.display='none';rv.srcObject=null;rv.style.display='none';
  var cv=$('cv');cv.srcObject=null;cv.style.cssText='display:none';status('');
 }
@@ -745,7 +819,7 @@ function makePC(){
   if(C.pc!==pc)return;
   var s=pc.connectionState;
   if(s==='connected'){
-   C.state='connected';ctlUI();
+   C.state='connected';callEl.classList.add('connected');ctlUI();
    if(!C.t0){C.t0=Date.now();
     C.durTimer=setInterval(function(){
      var sec=Math.floor((Date.now()-C.t0)/1000);
@@ -783,7 +857,7 @@ function cleanup(){
  if(C.pc){try{C.pc.close()}catch(e){}C.pc=null}
  if(C.local){C.local.getTracks().forEach(function(t){t.stop()});C.local=null;stream=null}
  C.state='idle';C.id=null;C.partner=null;C.role=null;C.iceQ=[];C.outIce=[];
- C.t0=0;C.muted=false;C.camOff=false;
+ C.t0=0;C.muted=false;C.camOff=false;C.facing='user';C.sharing=false;C.screenTrack=null;
  resetScreen();ctlUI();
 }
 function endCall(notify,msg){
@@ -900,6 +974,44 @@ camB.onclick=function(){
  if(!C.local)return;C.camOff=!C.camOff;
  C.local.getVideoTracks().forEach(function(t){t.enabled=!C.camOff});ctlUI();
 };
+function replaceVideoTrack(track){
+ if(C.pc){var sender=C.pc.getSenders().filter(function(x){return x.track&&x.track.kind==='video'})[0];
+  if(sender)sender.replaceTrack(track).catch(function(){})}
+ var old=C.local.getVideoTracks()[0];
+ if(old&&old!==track){C.local.removeTrack(old);old.stop()}
+ C.local.addTrack(track);localPreview();
+}
+flipB.onclick=function(){
+ if(!C.local||C.sharing)return;
+ var next=C.facing==='user'?'environment':'user';
+ navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:next}},audio:false})
+ .catch(function(){return navigator.mediaDevices.getUserMedia({video:{facingMode:next},audio:false})})
+ .then(function(s){C.facing=next;replaceVideoTrack(s.getVideoTracks()[0]);
+  toast(next==='environment'?'Back camera 📷':'Front camera 🤳')})
+ .catch(function(){toast('Could not switch camera 📷')});
+};
+shareB.onclick=function(){
+ if(!C.local)return;
+ if(C.sharing){ /* stop sharing, back to camera */
+  C.sharing=false;
+  navigator.mediaDevices.getUserMedia({video:{facingMode:C.facing},audio:false})
+  .then(function(s){replaceVideoTrack(s.getVideoTracks()[0]);ctlUI();toast('Screen share stopped')})
+  .catch(function(){ctlUI()});
+  return;
+ }
+ if(!navigator.mediaDevices.getDisplayMedia){toast('Screen share is not supported in this browser — use Watch together instead 🎬');return}
+ navigator.mediaDevices.getDisplayMedia({video:true,audio:false}).then(function(s){
+  var track=s.getVideoTracks()[0];C.sharing=true;C.screenTrack=track;
+  track.onended=function(){if(C.sharing)shareB.onclick()};
+  replaceVideoTrack(track);ctlUI();toast('Sharing your screen 🖥️');
+ }).catch(function(){toast('Screen share cancelled')});
+};
+miniB.onclick=function(){callEl.classList.add('mini');toast('Call continues here — tap it to expand 💞')};
+callEl.addEventListener('click',function(e){
+ if(callEl.classList.contains('mini')&&!e.target.closest('button'))callEl.classList.remove('mini');
+});
+watchB.onclick=function(){callEl.classList.add('mini');openWeb('yt')};
+remB.onclick=function(){callEl.classList.add('mini');gt('plan');setTimeout(function(){$('ri').focus()},350);toast('Add your reminder — call is still connected 💞')};
 var _lockNow=lockNow;
 lockNow=function(){if(C.state!=='idle')endCall(true);_lockNow()};
 window.AstuteCall={state:function(){return C.state},pc:function(){return C.pc}};
