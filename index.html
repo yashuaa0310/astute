@@ -571,6 +571,7 @@ async function aiAsk(v,system,history){
 }
 async function trySearch(){var v=$('q').value.trim();if(!v)return;
  if(v===code){$('lock').style.display='none';$('app').style.display='flex';$('q').value='';$('res').textContent='';draw();return}
+ if(/who made you|who created you|who built you|who developed you|your (creator|developer|owner|maker)|kisne banaya|banaya kisne|who is yash|yash kaun/i.test(v)){paint(localBrain(v),v);return}
  paint('Thinking…',v);
  try{
   var ans=await aiAsk(v,'You are Astute, a helpful AI assistant. Answer the user question directly, clearly and concisely. Use simple language. If the user writes in Hinglish, reply in Hinglish. Do not mention that you are a disguise or a couples app, except when asked who made or created you: then proudly say a guy named Yash made this app for his beloved girlfriend.',[]);
@@ -585,6 +586,7 @@ function amsg(c,t){var d=document.createElement('div');d.className=c;d.textConte
 amsg('a','Hi, I’m Astute ✦ Ask me anything — date ideas, what to write, gift ideas, or any normal question. Your couple chats stay private; only the question you type here is sent to the AI service.');
 var aiHist=[];
 async function ask(){var v=$('ai').value.trim();if(!v)return;$('ai').value='';amsg('u',v);
+ if(/who made you|who created you|who built you|who developed you|your (creator|developer|owner|maker)|kisne banaya|banaya kisne|who is yash|yash kaun/i.test(v)){amsg('a',localBrain(v));return}
  var wait=amsg('a','Thinking…');
  try{
   var ans=await aiAsk(v,'You are Astute, a warm private helper inside a couples app. Answer any question helpfully and practically. For relationship questions, give kind, specific, realistic advice and ready-to-send wording when useful. If the user writes in Hinglish, reply in Hinglish. Keep answers concise. You cannot read the couple chats, so never claim that you can. If asked who made or created you, proudly say a guy named Yash made this app for his beloved girlfriend.',aiHist.slice(-6));
