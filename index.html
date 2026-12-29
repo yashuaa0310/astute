@@ -136,6 +136,11 @@ main{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
 #call.mini #cv{width:44px!important;height:58px!important;top:8px!important;right:8px!important}
 #wp{z-index:35}
 #gr{white-space:pre-wrap;font-size:14px;line-height:1.45;margin-top:8px;color:#fff}
+header{flex-wrap:nowrap;gap:4px}
+header b{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header>span{display:flex;flex-wrap:nowrap;align-items:center;flex:0 0 auto}
+header button{width:33px;height:33px;margin-left:2px;flex:0 0 auto}
+header .gg{font:700 19px Arial,sans-serif;color:#fff;background:none;-webkit-text-fill-color:#fff}
 </style></head><body>
 
 <div id="bgl"><div id="bgm"></div></div><canvas id="fxc"></canvas>
@@ -682,7 +687,7 @@ function hm(){var n=start?Math.floor((Date.now()-new Date(start))/864e5):-1,nx=r
  h+='<div class="card"><b>How are you feeling today?</b><div class="moods" style="margin-top:8px">'+MO.map(function(m){return '<button data-m="'+m+'" class="'+(mym.d===td()&&mym.m===m?'on':'')+'">'+m+'</button>'}).join('')+'</div>'+(CH?'<div class="mu" style="margin-top:6px">'+esc(PT)+': '+(pmo||'no mood yet today')+'</div>':'')+'</div>';
  h+='<div class="card"><b>💭 Question of the day</b><p style="margin:8px 0">'+esc(q)+'</p><button class="btn" data-h="ans">Answer in chat</button></div>';
  h+='<div><span class="chip">🔥 '+streak()+'-day chat streak</span>'+(nx?'<span class="chip">📅 '+esc(nx.t)+' · '+Math.ceil((new Date(nx.d)-new Date(td()))/864e5)+' days</span>':'')+'</div>';
- h+='<div class="qa"><button data-h="doodle">🖌️<small>Doodle</small></button><button data-h="watch">▶️<small>Watch</small></button><button data-h="ai">✦<small>Astute</small></button><button data-h="play">🎮<small>Play</small></button></div>';
+ h+='<div class="qa"><button data-h="doodle"><svg class="icn" viewBox="0 0 24 24"><path d="M14 5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg><small>Doodle</small></button><button data-h="watch"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg><small>Watch</small></button><button data-h="ai">✦<small>Astute</small></button><button data-h="play"><svg class="icn" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11" r=".9" fill="currentColor"/><circle cx="18.2" cy="13.6" r=".9" fill="currentColor"/></svg><small>Play</small></button></div>';
  $('us').innerHTML=h}
 $('us').onclick=function(e){var b=e.target.closest('[data-h],[data-m]');if(!b)return;
  if(b.dataset.m){mym={m:b.dataset.m,d:td()};sv('mood',mym);if(CH)DB.doc('chats/'+CH+'/moods/'+ME).set(mym);hm();burst(mym.m,6);return}
