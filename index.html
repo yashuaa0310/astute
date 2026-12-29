@@ -370,12 +370,16 @@ async function doAuth(create){var v=$('un').value.trim().toLowerCase(),p=$('pin'
    if(!r.data.session){m.textContent='Account created but sign-in is blocked. Tell Yash to switch off email confirmation.';return}}
   else{r=await SB.auth.signInWithPassword({email:email,password:pw});if(r.error)throw r.error}
  }catch(x){m.textContent=authErr(x)}}
-async function find(){var v=$('su').value.trim().toLowerCase().replace(/^@/,''),r=$('sr');if(!v)return;if(v===ME){r.textContent='That’s you 😄';return}
- if(!/^[a-z0-9_]{3,20}$/.test(v)){r.textContent='No one found.';return}
- var s=await SB.from('profiles').select('username').eq('username',v).maybeSingle();if(!s.data){r.textContent='No one found with @'+v;return}
- if(frs().indexOf(v)>-1){r.textContent='You are already connected with @'+v;return}
- if(out.some(function(x){return x.to===v&&x.status==='pending'})){r.textContent='Request already sent to @'+v;return}
- r.innerHTML='<div class="row" style="align-items:center"><b>@'+esc(v)+'</b><button class="btn" data-a="req" data-u="'+esc(v)+'">Send request</button></div>'}
+async function find(){var v=$('su').value.trim().toLowerCase().replace(/^@/,'').replace(/[^a-z0-9_]/g,''),r=$('sr');if(!v)return;if(v===ME){r.textContent='That’s you 😄';return}
+ if(v.length<2){r.textContent='Thoda aur likho…';return}
+ var s=await SB.from('profiles').select('username').ilike('username','%'+v+'%').limit(10);
+ var list=(s.data||[]).map(function(x){return x.username}).filter(function(u){return u!==ME});
+ if(!list.length){r.textContent='No one found with “'+v+'”. Username check karo — jaise yashu, sirf yash nahi.';return}
+ r.innerHTML=list.map(function(u){
+  if(frs().indexOf(u)>-1)return '<div class="row" style="align-items:center"><b>@'+esc(u)+'</b><span class="mu">already connected 💞</span></div>';
+  if(out.some(function(x){return x.to===u&&x.status==='pending'}))return '<div class="row" style="align-items:center"><b>@'+esc(u)+'</b><span class="mu">request sent ✨</span></div>';
+  return '<div class="row" style="align-items:center"><b>@'+esc(u)+'</b><button class="btn" data-a="req" data-u="'+esc(u)+'">Send request</button></div>';
+ }).join('')}
 function openChat(p){PT=p;CH=[ME,p].sort().join('-');names=[ME,p];u2.forEach(function(f){f()});u2=[];var b='chats/'+CH;
  u2.push(DB.collection(b+'/msgs').orderBy('d','asc').limit(300).onSnapshot(function(s){msgs=s.docs.map(function(d){var x=d.data();return{w:x.f===ME?0:1,t:x.t,g:x.g,d:x.d}});dm()},function(){}));
  u2.push(DB.collection(b+'/notes').orderBy('d','desc').limit(100).onSnapshot(function(s){notes=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});dn()},function(){}));
@@ -1377,6 +1381,23 @@ window.__gestureStart=async function(stream){
  })();
 };
 window.__gestureStop=function(){running=false;if(vid){vid.srcObject=null;vid=null}mouth=null;waveHist=[]};
+})();
+</script>
+<script>
+/* back button stays inside Astute */
+(function(){
+ history.pushState({astute:1},'');
+ addEventListener('popstate',function(){
+  history.pushState({astute:1},'');
+  var asp=document.getElementById('asp'),wp=document.getElementById('wp'),
+      dd=document.getElementById('dd'),vc=document.getElementById('vcam'),
+      call=document.getElementById('call');
+  if(vc&&vc.style.display==='flex'){document.getElementById('vcx').click();return}
+  if(asp&&asp.classList.contains('on')){asp.classList.remove('on');return}
+  if(wp&&wp.classList.contains('on')){wp.classList.remove('on');return}
+  if(dd&&dd.classList.contains('on')){dd.classList.remove('on');return}
+  if(call&&call.style.display==='flex'&&!call.classList.contains('mini')){call.classList.add('mini');return}
+ });
 })();
 </script>
 </body></html>
