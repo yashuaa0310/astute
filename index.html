@@ -155,7 +155,7 @@ header .gg{font:700 19px Arial,sans-serif;color:#fff;background:none;-webkit-tex
 <header><b id="ttl">💖 Special</b><span><button onclick="openWeb('yt')" title="YouTube"><svg width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="5" fill="#f00"/><path d="M10 5l7 4-7 4z" fill="#fff"/></svg></button><button onclick="openWeb('g')" title="Google"><span class="gg">G</span></button><button onclick="openDoodle()" title="Doodle"><svg class="icn" viewBox="0 0 24 24"><path d="M14 5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg></button><button onclick="nextBg()" title="Change background"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c4 0 2-4 5-4"/></svg></button><button onclick="startCall(true)" title="Video call"><svg class="icn" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg></button><button onclick="startCall(false)" title="Voice call"><svg class="icn" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></button><button onclick="lockNow()" title="Lock"><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></span></header>
 <main>
 <section class="tab on" id="t-us"><div id="us"></div></section><section class="tab" id="t-chat"><div id="pair"></div><div id="chatv"><div class="msgs" id="msgs"></div>
-<div class="row"><button class="btn g" id="who">As: Me</button><button class="btn g" id="doo" title="Doodle"><svg class="icn" viewBox="0 0 24 24"><path d="M14 5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg></button><label class="btn g" title="Send photo or video" style="display:inline-flex;align-items:center;cursor:pointer"><svg class="icn" viewBox="0 0 24 24"><path d="m20 12.5-8.2 8.2a5.5 5.5 0 0 1-7.8-7.8L12 4.9a3.7 3.7 0 0 1 5.2 5.2l-7.9 7.9a1.8 1.8 0 0 1-2.6-2.6l7-7"/></svg><input type="file" id="att" accept="image/*,video/*" hidden></label><button class="btn g" id="micb" title="Voice note"><svg class="icn" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="mi" placeholder="Type a message"><button class="btn" id="send">Send</button></div></div></section>
+<div id="typing" class="mu" style="min-height:18px;padding:2px 4px"></div><div class="row"><button class="btn g" id="who">As: Me</button><button class="btn g" id="doo" title="Doodle"><svg class="icn" viewBox="0 0 24 24"><path d="M14 5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg></button><label class="btn g" title="Send photo or video" style="display:inline-flex;align-items:center;cursor:pointer"><svg class="icn" viewBox="0 0 24 24"><path d="m20 12.5-8.2 8.2a5.5 5.5 0 0 1-7.8-7.8L12 4.9a3.7 3.7 0 0 1 5.2 5.2l-7.9 7.9a1.8 1.8 0 0 1-2.6-2.6l7-7"/></svg><input type="file" id="att" accept="image/*,video/*" hidden></label><button class="btn g" id="micb" title="Voice note"><svg class="icn" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="mi" placeholder="Type a message"><button class="btn" id="send">Send</button></div></div></section>
 
 <section class="tab" id="t-notes"><h3>Special moments</h3>
 <div class="row" style="margin:0 0 12px"><textarea id="ni" rows="2" placeholder="Write a memory…"></textarea><button class="btn" id="na">Add</button></div><div class="row" style="margin:0 0 12px;align-items:center"><span class="mu">🔒 Time capsule: open on</span><input type="date" id="nu"></div><div id="nl"></div></section>
@@ -652,7 +652,10 @@ addEventListener('devicemotion',function(e){var a=e.accelerationIncludingGravity
 /* toast, lightbox, doodles in chat */
 function toast(t){var d=$('toast');d.textContent=t;d.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){d.classList.remove('on')},2800)}
 function mediaHtml(g){if(!g)return '';if(g.indexOf('data:audio')===0)return '<audio controls src="'+g+'"></audio>';if(g.indexOf('data:video')===0)return '<video controls playsinline src="'+g+'"></video>';return '<img src="'+g+'" alt="photo" data-z="1">'}
-function dm(){var h='';msgs.forEach(function(m){var d=new Date(m.d);h+='<div class="m '+(m.w?'her':'me')+(m.g&&!m.t&&m.g.indexOf('data:image')===0?' gm':'')+'">'+mediaHtml(m.g)+esc(m.t||'')+'<small>'+(m.w?esc(names[1]):esc(names[0]))+' · '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+'</small></div>'});$('msgs').innerHTML=h;var mm=document.querySelector('main');mm.scrollTop=mm.scrollHeight}
+function dm(){var h='',lastOwn=-1;msgs.forEach(function(m,i){if(!m.w)lastOwn=i});
+ msgs.forEach(function(m,i){var d=new Date(m.d);var tick=(!m.w&&i===lastOwn)?(window.__partnerSeen&&window.__partnerSeen>=m.d?' · <span style="color:#7dd3fc;font-weight:700">✓✓ Seen</span>':' · ✓ Sent'):'';
+ h+='<div class="m '+(m.w?'her':'me')+(m.g&&!m.t&&m.g.indexOf('data:image')===0?' gm':'')+'">'+mediaHtml(m.g)+esc(m.t||'')+'<small>'+(m.w?esc(names[1]):esc(names[0]))+' · '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+tick+'</small></div>'});
+ markSeen();$('msgs').innerHTML=h;var mm=document.querySelector('main');mm.scrollTop=mm.scrollHeight}
 $('msgs').onclick=function(e){if(e.target.dataset.z){$('lb').innerHTML='<img src="'+e.target.src+'" alt="">';$('lb').classList.add('on')}};$('lb').onclick=function(){this.classList.remove('on')};
 /* photo / video / voice notes in chat */
 function sendMedia(u,label){
@@ -693,6 +696,38 @@ $('dsend').onclick=function(){var u=dc.toDataURL('image/jpeg',.7);
  else if(!DB){msgs.push({w:who,t:'',g:u,d:Date.now()});sv('msgs',msgs);dm();go($('nav').querySelector('button'));toast('Doodle added to your chat')}
  else{var F=frs();if(F.length===1){openChat(F[0]);post()}else{pics.unshift(u);sv('pics',pics);da();toast(F.length?'Saved to your album. Open a chat and tap 🖌️ to send it.':'Saved to your album. Connect with your person to send doodles.')}}
  $('dd').classList.remove('on');burst('🎨',6)};
+/* typing + seen */
+window.__partnerSeen=0;
+var seenSent=0,seenAt=0,typingSentAt=0;
+function markSeen(){
+ if(!CH||!ME)return;
+ var tab=document.getElementById('t-chat');
+ if(!tab||!tab.classList.contains('on'))return;
+ var latest=0;msgs.forEach(function(m){if(m.w&&m.d>latest)latest=m.d});
+ if(latest>seenSent&&Date.now()-seenAt>4000){
+  seenSent=latest;seenAt=Date.now();
+  DB.doc('chats/'+CH+'/meta/seen-'+ME).set({by:ME,d:latest});
+ }
+}
+$('mi').addEventListener('input',function(){
+ if(!CH||!ME)return;
+ if(Date.now()-typingSentAt>2000){
+  typingSentAt=Date.now();
+  DB.doc('chats/'+CH+'/meta/typing-'+ME).set({by:ME,d:Date.now()});
+ }
+});
+var _ocTS=openChat;openChat=function(p){_ocTS(p);window.__partnerSeen=0;seenSent=0;
+ u2.push(DB.doc('chats/'+CH+'/meta/seen-'+p).onSnapshot(function(s){
+  if(!s.exists)return;var x=s.data();
+  if(x.d&&x.d!==window.__partnerSeen){window.__partnerSeen=x.d;dm()}
+ },function(){}));
+ u2.push(DB.doc('chats/'+CH+'/meta/typing-'+p).onSnapshot(function(s){
+  var el=$('typing');if(!el)return;
+  if(s.exists&&Date.now()-s.data().d<4500){el.textContent='@'+p+' is typing…';
+   clearTimeout(el._h);el._h=setTimeout(function(){el.textContent=''},4500)}
+  else el.textContent='';
+ },function(){}));
+};
 /* YouTube + Google */
 function ext(u){var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 function openWeb(w){$('wp').classList.add('on');[].forEach.call($('wp').querySelectorAll('[data-w]'),function(b){b.classList.toggle('on',b.dataset.w===w)});$('w-yt').style.display=w==='yt'?'block':'none';$('w-g').style.display=w==='g'?'block':'none'}
