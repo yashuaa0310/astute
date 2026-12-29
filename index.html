@@ -155,7 +155,7 @@ header .gg{font:700 19px Arial,sans-serif;color:#fff;background:none;-webkit-tex
 <header><b id="ttl">💖 Special</b><span><button onclick="openWeb('yt')" title="YouTube"><svg width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="5" fill="#f00"/><path d="M10 5l7 4-7 4z" fill="#fff"/></svg></button><button onclick="openWeb('g')" title="Google"><span class="gg">G</span></button><button onclick="openDoodle()" title="Doodle"><svg class="icn" viewBox="0 0 24 24"><path d="M14 5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg></button><button onclick="nextBg()" title="Change background"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c4 0 2-4 5-4"/></svg></button><button onclick="startCall(true)" title="Video call"><svg class="icn" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg></button><button onclick="startCall(false)" title="Voice call"><svg class="icn" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></button><button onclick="lockNow()" title="Lock"><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></span></header>
 <main>
 <section class="tab on" id="t-us"><div id="us"></div></section><section class="tab" id="t-chat"><div id="pair"></div><div id="chatv"><div class="msgs" id="msgs"></div>
-<div id="typing" class="mu" style="min-height:18px;padding:2px 4px"></div><div class="row"><button class="btn g" id="who">As: Me</button><button class="btn g" id="doo" title="Doodle"><svg class="icn" viewBox="0 0 24 24"><path d="M14 5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg></button><label class="btn g" title="Send photo or video" style="display:inline-flex;align-items:center;cursor:pointer"><svg class="icn" viewBox="0 0 24 24"><path d="m20 12.5-8.2 8.2a5.5 5.5 0 0 1-7.8-7.8L12 4.9a3.7 3.7 0 0 1 5.2 5.2l-7.9 7.9a1.8 1.8 0 0 1-2.6-2.6l7-7"/></svg><input type="file" id="att" accept="image/*,video/*" hidden></label><button class="btn g" id="micb" title="Voice note"><svg class="icn" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="mi" placeholder="Type a message"><button class="btn" id="send">Send</button></div></div></section>
+<div class="row" style="margin:0 0 6px"><input id="cs" placeholder="Search in chat…"><button class="btn g" id="csb">Find</button></div><div id="replybar" class="mu" style="display:none;padding:4px"></div><div id="typing" class="mu" style="min-height:18px;padding:2px 4px"></div><div class="row"><button class="btn g" id="who">As: Me</button><button class="btn g" id="doo" title="Doodle"><svg class="icn" viewBox="0 0 24 24"><path d="M14 5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg></button><label class="btn g" title="Send photo or video" style="display:inline-flex;align-items:center;cursor:pointer"><svg class="icn" viewBox="0 0 24 24"><path d="m20 12.5-8.2 8.2a5.5 5.5 0 0 1-7.8-7.8L12 4.9a3.7 3.7 0 0 1 5.2 5.2l-7.9 7.9a1.8 1.8 0 0 1-2.6-2.6l7-7"/></svg><input type="file" id="att" accept="image/*,video/*" hidden></label><button class="btn g" id="micb" title="Voice note"><svg class="icn" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="mi" placeholder="Type a message"><button class="btn" id="send">Send</button></div></div></section>
 
 <section class="tab" id="t-notes"><h3>Special moments</h3>
 <div class="row" style="margin:0 0 12px"><textarea id="ni" rows="2" placeholder="Write a memory…"></textarea><button class="btn" id="na">Add</button></div><div class="row" style="margin:0 0 12px;align-items:center"><span class="mu">🔒 Time capsule: open on</span><input type="date" id="nu"></div><div id="nl"></div></section>
@@ -175,7 +175,7 @@ header .gg{font:700 19px Arial,sans-serif;color:#fff;background:none;-webkit-tex
 <section class="tab" id="t-set"><div class="card"><h3>Background</h3><div class="mu">Touch or move around and it reacts.</div><div class="ic" id="bgs"></div><div class="row"><label class="btn g">🖼️ Our photo or 5s video<input type="file" id="bgf" accept="image/*,video/*" hidden></label></div><div class="mu" id="bgmsg"></div></div>
 <div class="card"><h3>App icon</h3><div class="mu">Pick an emoji, or use any photo: one of us, or an image you saved from Google.</div><div class="ic" id="icons"></div><div class="row" style="align-items:center"><label class="btn g">📸 Use a photo<input type="file" id="imf" accept="image/*" hidden></label><div id="ipv"></div></div></div>
 <div class="card"><h3>Secret code</h3><div class="row"><input id="sc" placeholder="New secret code"><button class="btn" id="scs">Save</button></div></div>
-<div class="card"><h3>Names</h3><div class="row"><input id="n1" placeholder="Your name"><input id="n2" placeholder="Her name"></div><div class="row"><button class="btn" id="nsv">Save names</button></div></div></section>
+<div class="card"><h3>Your data</h3><div class="mu">Download your chats, notes and reminders as a file.</div><div class="row"><button class="btn g" id="expb">Download my data</button></div></div><div class="card"><h3>Names</h3><div class="row"><input id="n1" placeholder="Your name"><input id="n2" placeholder="Her name"></div><div class="row"><button class="btn" id="nsv">Save names</button></div></div></section>
 </main>
 <nav id="nav"><i id="pill"></i><button class="on" data-t="us"><span><svg class="icn" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3l8.5 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M9.5 21v-6h5v6"/></svg></span>Us</button><button data-t="chat"><span><svg class="icn" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></span>Chat</button><button data-t="plan"><span><svg class="icn" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Moments</button><button data-t="album"><span><svg class="icn" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 3 3 3.5-3.5L20 17"/></svg></span>Album</button><button data-t="play"><span><svg class="icn" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11" r=".9" fill="currentColor"/><circle cx="18.2" cy="13.6" r=".9" fill="currentColor"/></svg></span>Play</button><button data-t="set"><span><svg class="icn" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>More</button></nav>
 </div>
@@ -215,7 +215,7 @@ $('nav').onclick=function(e){var b=e.target.closest('button');if(!b)return;
  [].forEach.call($('nav').children,function(x){x.classList.toggle('on',x===b)});
  [].forEach.call(document.querySelectorAll('.tab'),function(t){t.classList.toggle('on',t.id==='t-'+b.dataset.t)})};
 /* chat */
-function dm(){var h='';msgs.forEach(function(m){var d=new Date(m.d);h+='<div class="m '+(m.w?'her':'me')+'">'+esc(m.t)+'<small>'+(m.w?esc(names[1]):esc(names[0]))+' · '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+'</small></div>'});
+function dm(){var h='';msgs.forEach(function(m){var d=new Date(m.d);h+='<div data-i="'+i+'" class="m '+(m.w?'her':'me')+'">'+esc(m.t)+'<small>'+(m.w?esc(names[1]):esc(names[0]))+' · '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+'</small></div>'});
  $('msgs').innerHTML=h;var mm=document.querySelector('main');mm.scrollTop=mm.scrollHeight}
 $('who').onclick=function(){who=1-who;$('who').textContent='As: '+names[who]};
 function send(){var v=$('mi').value.trim();if(!v)return;msgs.push({w:who,t:v,d:Date.now()});sv('msgs',msgs);$('mi').value='';dm();
@@ -375,7 +375,7 @@ $('pair').onclick=async function(e){var b=e.target.closest('[data-a]');if(!b)ret
  else if(a==='acc'){await DB.doc('requests/'+b.dataset.id).update({status:'accepted'});burst('💖',10)}
  else if(a==='dec')await DB.doc('requests/'+b.dataset.id).delete()}catch(x){var s=$('sr')||$('pm');if(s)s.textContent='Something went wrong. Make sure you have edit access to this page.'}};
 $('pair').onkeydown=function(e){if(e.key==='Enter'){var b=e.target.parentNode.querySelector('[data-a]');if(b)b.click()}};
-function send(){var v=$('mi').value.trim();if(!v)return;$('mi').value='';
+function send(){var v=$('mi').value.trim();if(!v)return;if(window.__reply){v='↩ “'+window.__reply+'”\n'+v;window.__reply='';$('replybar').style.display='none'}$('mi').value='';
  if(CH){var m={w:0,t:v,d:Date.now()};msgs.push(m);dm();
   DB.collection('chats/'+CH+'/msgs').add({f:ME,t:v,d:m.d}).then(function(r){if(r&&r.error){toast('Message nahi gaya — internet check karo 📵');$('mi').value=v}}).catch(function(){toast('Message nahi gaya — internet check karo 📵');$('mi').value=v})}
  else{msgs.push({w:who,t:v,d:Date.now()});sv('msgs',msgs);dm()}
@@ -409,7 +409,7 @@ function poll(fetchFn, cb){
     }).catch(function(){});
   }
   tick();
-  var iv = setInterval(tick, 2500);
+  var iv = setInterval(tick, 1400);
   return function(){ stop = true; clearInterval(iv); };
 }
 function itemRows(couple, kind){
@@ -587,6 +587,13 @@ amsg('a','Hi, I’m Astute ✦ Ask me anything — date ideas, what to write, gi
 var aiHist=[];
 async function ask(){var v=$('ai').value.trim();if(!v)return;$('ai').value='';amsg('u',v);
  if(/who made you|who created you|who built you|who developed you|your (creator|developer|owner|maker)|kisne banaya|banaya kisne|who is yash|yash kaun/i.test(v)){amsg('a',localBrain(v));return}
+ var rem=v.match(/^(?:astute[, ]*)?(?:yaad rakh(?:o|na)?|remember|note kar(?:o|na)?|save kar(?:o|na)?)[,: ]+(.+)$/i);
+ if(rem){saveMem(rem[1]);amsg('a','Yaad rakh liya ✦\n“'+rem[1]+'”\nBaad me koi bhi related shabd bolna — jaise money, dress, ya naam — main dhundh ke dunga.');return}
+ var isSearch=/search|dhund|dhoond|yaad hai|bola tha|boli thi|kya tha|kitne|kab |related/i.test(v)||v.split(/\s+/).length<=4;
+ if(isSearch){var hits=searchMem(v);
+  if(hits.length){amsg('a','Mil gaya ✦\n'+hits.map(function(h){return '• '+h.t+'\n  ('+h.src+' · '+new Date(h.d).toLocaleDateString()+')'}).join('\n'));return}
+  if(/search|dhund|dhoond|yaad hai|bola tha|boli thi/i.test(v)){amsg('a','Mujhe isse related kuch yaad nahi aaya. Pehle mujhe batao “Astute yaad rakh, …” bolke, phir main kabhi nahi bhoolunga.');return}}
+ if(v.length>18&&v.indexOf('?')<0)saveMem(v);
  var wait=amsg('a','Thinking…');
  try{
   var ans=await aiAsk(v,'You are Astute, a warm private helper inside a couples app. Answer any question helpfully and practically. For relationship questions, give kind, specific, realistic advice and ready-to-send wording when useful. If the user writes in Hinglish, reply in Hinglish. Keep answers concise. You cannot read the couple chats, so never claim that you can. If asked who made or created you, proudly say a guy named Yash made this app for his beloved girlfriend.',aiHist.slice(-6));
@@ -629,7 +636,7 @@ $('dclr').onclick=function(){dsnap();dbg()};
 $('dsend').onclick=function(){var u=dc.toDataURL('image/jpeg',.7);
  if(CH)DB.collection('chats/'+CH+'/msgs').add({f:ME,t:'',g:u,d:Date.now()});else{msgs.push({w:who,t:'',g:u,d:Date.now()});sv('msgs',msgs);dm()}
  $('dd').classList.remove('on');burst('🎨',6)};
-function dm(){var h='';msgs.forEach(function(m){var d=new Date(m.d);h+='<div class="m '+(m.w?'her':'me')+'">'+(m.g?'<img src="'+m.g+'" alt="doodle">':'')+esc(m.t||'')+'<small>'+(m.w?esc(names[1]):esc(names[0]))+' · '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+'</small></div>'});$('msgs').innerHTML=h;var mm=document.querySelector('main');mm.scrollTop=mm.scrollHeight}
+function dm(){var h='';msgs.forEach(function(m){var d=new Date(m.d);h+='<div data-i="'+i+'" class="m '+(m.w?'her':'me')+'">'+(m.g?'<img src="'+m.g+'" alt="doodle">':'')+esc(m.t||'')+'<small>'+(m.w?esc(names[1]):esc(names[0]))+' · '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+'</small></div>'});$('msgs').innerHTML=h;var mm=document.querySelector('main');mm.scrollTop=mm.scrollHeight}
 /* doodle from anywhere + call effects */
 function openDoodle(){dbg();hist=[];ER=false;dcolors();$('dsend').textContent=(CH||!DB)?'Send':'Save';$('dd').classList.add('on')}
 $('doo').onclick=openDoodle;
@@ -654,7 +661,7 @@ function toast(t){var d=$('toast');d.textContent=t;d.classList.add('on');clearTi
 function mediaHtml(g){if(!g)return '';if(g.indexOf('data:audio')===0)return '<audio controls src="'+g+'"></audio>';if(g.indexOf('data:video')===0)return '<video controls playsinline src="'+g+'"></video>';return '<img src="'+g+'" alt="photo" data-z="1">'}
 function dm(){var h='',lastOwn=-1;msgs.forEach(function(m,i){if(!m.w)lastOwn=i});
  msgs.forEach(function(m,i){var d=new Date(m.d);var tick=(!m.w&&i===lastOwn)?(window.__partnerSeen&&window.__partnerSeen>=m.d?' · <span style="color:#7dd3fc;font-weight:700">✓✓ Seen</span>':' · ✓ Sent'):'';
- h+='<div class="m '+(m.w?'her':'me')+(m.g&&!m.t&&m.g.indexOf('data:image')===0?' gm':'')+'">'+mediaHtml(m.g)+esc(m.t||'')+'<small>'+(m.w?esc(names[1]):esc(names[0]))+' · '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+tick+'</small></div>'});
+ h+='<div data-i="'+i+'" class="m '+(m.w?'her':'me')+(m.g&&!m.t&&m.g.indexOf('data:image')===0?' gm':'')+'">'+mediaHtml(m.g)+esc(m.t||'')+'<small>'+(m.w?esc(names[1]):esc(names[0]))+' · '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+tick+'</small></div>'});
  markSeen();$('msgs').innerHTML=h;var mm=document.querySelector('main');mm.scrollTop=mm.scrollHeight}
 $('msgs').onclick=function(e){if(e.target.dataset.z){$('lb').innerHTML='<img src="'+e.target.src+'" alt="">';$('lb').classList.add('on')}};$('lb').onclick=function(){this.classList.remove('on')};
 /* photo / video / voice notes in chat */
@@ -726,6 +733,77 @@ var _ocTS=openChat;openChat=function(p){_ocTS(p);window.__partnerSeen=0;seenSent
   if(s.exists&&Date.now()-s.data().d<4500){el.textContent='@'+p+' is typing…';
    clearTimeout(el._h);el._h=setTimeout(function(){el.textContent=''},4500)}
   else el.textContent='';
+ },function(){}));
+};
+/* chat search, reply, react, export, secret-code warning */
+$('csb').onclick=function(){var q=$('cs').value.trim().toLowerCase();if(!q)return;
+ var hits=[];msgs.forEach(function(m,i){if((m.t||'').toLowerCase().indexOf(q)>-1)hits.push(i)});
+ if(!hits.length){toast('Chat me nahi mila 🔍');return}
+ toast(hits.length+' message mile 🔍');
+ var el=document.querySelector('#msgs .m[data-i="'+hits[hits.length-1]+'"]');
+ if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='3px solid #ffd166';setTimeout(function(){el.style.outline=''},2600)}};
+$('cs').onkeydown=function(e){if(e.key==='Enter')$('csb').click()};
+var lastTap=0,lastTapI=-1;
+$('msgs').addEventListener('click',function(e){
+ var el=e.target.closest('.m');if(!el||e.target.dataset.z)return;
+ var i=+el.dataset.i,m=msgs[i];if(!m||!m.t)return;
+ var now=Date.now();
+ if(now-lastTap<350&&lastTapI===i){ /* double tap = heart react */
+  lastTap=0;window.__reply='';$('replybar').style.display='none';
+  if(CH)DB.collection('chats/'+CH+'/msgs').add({f:ME,t:'❤️',d:Date.now()});
+  burst('❤️',8);return;
+ }
+ lastTap=now;lastTapI=i;
+ setTimeout(function(){if(lastTap&&Date.now()-lastTap>=350){
+  window.__reply=m.t.slice(0,80);
+  var rb=$('replybar');rb.style.display='block';
+  rb.innerHTML='Replying to: “'+esc(window.__reply)+'” <button class="btn g" id="rcx" style="padding:2px 10px">✕</button>';
+  $('rcx').onclick=function(){window.__reply='';rb.style.display='none'};
+  $('mi').focus();
+ }},360);
+});
+$('expb').onclick=function(){
+ var data={exported:new Date().toISOString(),me:ME||null,partner:PT||null,
+  chats:msgs.map(function(m){return{from:m.w?(PT||'her'):(ME||'me'),text:m.t||'',media:m.g?(m.g.slice(0,10)+'...'):'',at:new Date(m.d).toISOString()}}),
+  notes:notes,reminders:rems};
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='astute-my-data.json';a.click();toast('Data downloaded 💞')};
+var _drawWarn=draw;draw=function(){_drawWarn();
+ if(code==='111'&&!sessionStorage.getItem('codewarn')){sessionStorage.setItem('codewarn','1');
+  setTimeout(function(){toast('Secret code abhi 111 hai — More me jaake apna code badal lo 🔒')},1200)}};
+/* Astute memory: remember things, find them by related words */
+var mems=ld('mems',[]);
+var SYN=[['money','paisa','paise','rupees','rs','₹','cash','liye','diye','kharcha','price','cost'],
+ ['dress','kapde','clothes','outfit','frock','suit'],
+ ['red','laal','lal'],['shopping','myntra','amazon','flipkart','order','bought','khareeda','liya'],
+ ['birthday','janamdin'],['gift','tohfa'],['food','khana','pizza','burger'],
+ ['movie','film'],['date','milna','meeting'],['exam','paper','test'],['college','class']];
+function memWords(t){var w=t.toLowerCase().replace(/[^a-z0-9₹ ]/g,' ').split(/\s+/).filter(function(x){return x.length>2});
+ var out=w.slice();
+ w.forEach(function(x){SYN.forEach(function(g){if(g.indexOf(x)>-1)g.forEach(function(y){if(out.indexOf(y)<0)out.push(y)})})});
+ return out}
+function memScore(q,t){var qw=memWords(q),tw=memWords(t),sc=0;
+ qw.forEach(function(x){if(tw.indexOf(x)>-1)sc+=2;else if(t.toLowerCase().indexOf(x)>-1)sc+=1});
+ return sc}
+function saveMem(text){
+ var o={t:text,d:Date.now(),by:ME||'me'};
+ mems.unshift(o);try{sv('mems',mems.slice(0,200))}catch(e){}
+ if(CH&&ME)DB.collection('chats/'+CH+'/mem_'+ME).add(o).catch(function(){});
+}
+function searchMem(q){
+ var hits=[];
+ mems.forEach(function(m){var sc=memScore(q,m.t);if(sc>=2)hits.push({sc:sc,t:m.t,d:m.d,src:'memory'})});
+ msgs.forEach(function(m){if(!m.t)return;var sc=memScore(q,m.t);if(sc>=3)hits.push({sc:sc,t:m.t,d:m.d,src:m.w?'her message':'your message'})});
+ hits.sort(function(a,b){return b.sc-a.sc||b.d-a.d});
+ return hits.slice(0,5);
+}
+var _ocMem=openChat;openChat=function(p){_ocMem(p);
+ u2.push(DB.collection('chats/'+CH+'/mem_'+ME).limit(200).onSnapshot(function(s){
+  var remote=s.docs.map(function(d){return d.data()});
+  var seen={};mems.forEach(function(m){seen[m.t+m.d]=1});
+  remote.forEach(function(m){if(!seen[m.t+m.d])mems.push(m)});
+  mems.sort(function(a,b){return b.d-a.d});
  },function(){}));
 };
 /* YouTube + Google */
