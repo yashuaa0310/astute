@@ -487,17 +487,55 @@ initDb();
 /* search-engine disguise */
 ['Fun facts about space','Quick dinner ideas','How do airplanes fly?','Cute date ideas'].forEach(function(q){var b=document.createElement('button');b.textContent=q;b.dataset.q=q;$('chips').appendChild(b)});
 $('chips').onclick=function(e){var q=e.target.dataset.q;if(q){$('q').value=q;trySearch()}};
-function paint(t,v){var r=$('res');r.textContent='';var d=document.createElement('div');d.className='ans';d.textContent=t;r.appendChild(d);var a=document.createElement('a');a.href='https://www.google.com/search?q='+encodeURIComponent(v);a.target='_blank';a.rel='noopener';a.textContent='Search the web for “'+v+'”';a.style.cssText='color:#6a8cff;font-size:14px';r.appendChild(a)}
+function paint(t,v){var r=$('res');r.textContent='';var d=document.createElement('div');d.className='ans';d.style.whiteSpace='pre-wrap';d.textContent=t;r.appendChild(d);var a=document.createElement('a');a.href='https://www.google.com/search?q='+encodeURIComponent(v);a.target='_blank';a.rel='noopener';a.textContent='Search the web for “'+v+'”';a.style.cssText='color:#6a8cff;font-size:14px';r.appendChild(a)}
+function localBrain(v){
+ var s=v.toLowerCase();
+ if(/date|idea|surprise|gift|anniversary|birthday/.test(s))return 'Here are a few simple ideas:\n• Sunset walk, phones away, one honest question each.\n• Her favourite snack + a handwritten note. Small beats grand.\n• Cook or order one dish together and rate it like food critics.\n• Recreate your first conversation or first meeting in a tiny way.';
+ if(/sorry|apolog|maaf|naraz|angry|fight|jhagda/.test(s))return 'Try this: “I am sorry I hurt you. You matter more to me than being right. Can we talk calmly for five minutes? I will listen first.”\n\nSay it once, honestly, then actually listen. Do not add “but” after sorry.';
+ if(/sad|upset|mood|cry|rona|tension|stress/.test(s))return 'Do not try to fix everything at once. Say: “I am here. You do not have to explain everything right now.” Bring water or chai, sit close, and ask whether she wants comfort, distraction, or solutions.';
+ if(/message|write|text|bolu|likhu/.test(s))return 'Here is a sweet message you can send:\n\n“Just a small reminder — talking to you is still my favourite part of the day. No reason, I just wanted you to know.”';
+ if(/love|pyaar|miss/.test(s))return 'Tell her one specific thing, not just “I love you”. For example: “I love the way you make ordinary days feel special.” Specific words feel real.';
+ if(/bored|bore|game|khel/.test(s))return 'Try a 10-minute couple game: take turns asking “Would you rather…?”, draw each other badly in the doodle tab, or answer the question of the day on the Us tab.';
+ return null;
+}
+async function aiAsk(v,system,history){
+ var ctl=('AbortController' in window)?new AbortController():null;
+ var timer=ctl?setTimeout(function(){ctl.abort()},30000):null;
+ try{
+  var msgs=[{role:'system',content:system}].concat(history||[]).concat([{role:'user',content:v}]);
+  var r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai-fast',messages:msgs}),signal:ctl?ctl.signal:undefined});
+  if(!r.ok)throw new Error('ai '+r.status);
+  var j=await r.json();
+  var t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+  if(!t)throw new Error('empty ai');
+  return String(t).trim();
+ }finally{if(timer)clearTimeout(timer)}
+}
 async function trySearch(){var v=$('q').value.trim();if(!v)return;
  if(v===code){$('lock').style.display='none';$('app').style.display='flex';$('q').value='';$('res').textContent='';draw();return}
- paint('Here is what I found for “'+v+'” — tap below for full web results.',v)}
+ paint('Thinking…',v);
+ try{
+  var ans=await aiAsk(v,'You are Astute, a helpful AI assistant. Answer the user question directly, clearly and concisely. Use simple language. If the user writes in Hinglish, reply in Hinglish. Do not mention that you are a disguise or a couples app.',[]);
+  paint(ans,v);
+ }catch(e){
+  var local=localBrain(v);
+  paint(local||'I could not reach the AI service just now. Please try again in a minute, or tap below for web results.',v);
+ }}
 $('go').onclick=trySearch;$('q').onkeydown=function(e){if(e.key==='Enter')trySearch()};
 /* Astute bubble inside the app */
 function amsg(c,t){var d=document.createElement('div');d.className=c;d.textContent=t;$('am').appendChild(d);$('am').scrollTop=1e6;return d}
-amsg('a','Hi, I’m Astute ✦ Ask me anything, even in the middle of a call.');
+amsg('a','Hi, I’m Astute ✦ Ask me anything — date ideas, what to write, gift ideas, or any normal question. Your couple chats stay private; only the question you type here is sent to the AI service.');
+var aiHist=[];
 async function ask(){var v=$('ai').value.trim();if(!v)return;$('ai').value='';amsg('u',v);
- var ideas=['Plan a tiny surprise: her favourite snack + a handwritten note. Small beats grand.','Date idea: sunset walk, phones away, one question each.','Send a doodle instead of text. Tap the brush in chat and draw something silly.','Ask the question of the day on the Us tab, and answer honestly first.','Add one special moment today so future-you can relive it.'];
- amsg('a',/date|idea|surprise|gift/i.test(v)?ideas[Math.floor(Math.random()*ideas.length)]:'I am your little helper inside Special. Ask me for a date idea, a surprise, or what to write to her.')}
+ var wait=amsg('a','Thinking…');
+ try{
+  var ans=await aiAsk(v,'You are Astute, a warm private helper inside a couples app. Answer any question helpfully and practically. For relationship questions, give kind, specific, realistic advice and ready-to-send wording when useful. If the user writes in Hinglish, reply in Hinglish. Keep answers concise. You cannot read the couple chats, so never claim that you can.',aiHist.slice(-6));
+  wait.textContent=ans;
+  aiHist.push({role:'user',content:v});aiHist.push({role:'assistant',content:ans});
+ }catch(e){
+  wait.textContent=localBrain(v)||'I could not reach the AI service just now. Try again in a minute — meanwhile ask me for a date idea, a sorry message, or what to write to her.';
+ }
+ $('am').scrollTop=1e6;}
 $('ast').onclick=function(){$('asp').classList.toggle('on')};$('asx').onclick=function(){$('asp').classList.remove('on')};
 $('asd').onclick=ask;$('ai').onkeydown=function(e){if(e.key==='Enter')ask()};
 var _d=draw,_l=lockNow;draw=function(){_d();$('ast').style.display='block'};lockNow=function(){_l();$('ast').style.display='none';$('asp').classList.remove('on')};
