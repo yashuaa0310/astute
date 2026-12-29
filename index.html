@@ -536,7 +536,16 @@ initDb();
 $('chips').onclick=function(e){var q=e.target.dataset.q;if(q){$('q').value=q;trySearch()}};
 function paint(t,v){var r=$('res');r.textContent='';var d=document.createElement('div');d.className='ans';d.style.whiteSpace='pre-wrap';d.textContent=t;r.appendChild(d);var a=document.createElement('a');a.href='https://www.google.com/search?q='+encodeURIComponent(v);a.target='_blank';a.rel='noopener';a.textContent='Search the web for “'+v+'”';a.style.cssText='color:#6a8cff;font-size:14px';r.appendChild(a)}
 function localBrain(v){
- var s=v.toLowerCase();
+ var s=v.toLowerCase().trim();
+ if(/^(hi|hello|hey|hii+|namaste|yo)\b/.test(s))return 'Hello! I am Astute. Ask me anything — a question, an idea, or help writing something.';
+ if(/how are you|kaise ho|kaisa hai|kya haal/.test(s))return 'I am doing great, thank you for asking! How are you? Ask me anything you like.';
+ if(/who are you|tum kaun|your name|tera naam/.test(s))return 'I am Astute, your AI assistant. I can answer questions, explain things, write messages, and give ideas.';
+ if(/what can you do|kya kar sakte/.test(s))return 'I can answer questions, explain topics simply, write messages and captions, give date and gift ideas, help with studies, and chat in English or Hinglish. Try asking me something!';
+ if(/thank|shukriya|dhanyavaad/.test(s))return 'You are most welcome! Anything else I can help with?';
+ if(/^(bye|goodbye|alvida)\b/.test(s))return 'Bye for now! Come back anytime.';
+ if(/joke|hasao|funny/.test(s))return 'Why did the smartphone go to the doctor? Because it had too many apps and not enough storage for feelings. Okay, that was bad — ask me a real question and I will do better.';
+ if(/what.*time|time kya|samay/.test(s))return 'Right now it is '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.';
+ if(/what.*date|date kya|aaj ki date/.test(s))return 'Today is '+new Date().toLocaleDateString([],{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.';
  if(/date|idea|surprise|gift|anniversary|birthday/.test(s))return 'Here are a few simple ideas:\n• Sunset walk, phones away, one honest question each.\n• Her favourite snack + a handwritten note. Small beats grand.\n• Cook or order one dish together and rate it like food critics.\n• Recreate your first conversation or first meeting in a tiny way.';
  if(/sorry|apolog|maaf|naraz|angry|fight|jhagda/.test(s))return 'Try this: “I am sorry I hurt you. You matter more to me than being right. Can we talk calmly for five minutes? I will listen first.”\n\nSay it once, honestly, then actually listen. Do not add “but” after sorry.';
  if(/sad|upset|mood|cry|rona|tension|stress/.test(s))return 'Do not try to fix everything at once. Say: “I am here. You do not have to explain everything right now.” Bring water or chai, sit close, and ask whether she wants comfort, distraction, or solutions.';
@@ -551,6 +560,7 @@ async function aiAsk(v,system,history){
  try{
   var msgs=[{role:'system',content:system}].concat(history||[]).concat([{role:'user',content:v}]);
   var r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai-fast',messages:msgs}),signal:ctl?ctl.signal:undefined});
+  if(!r.ok){r=await fetch('https://api.apisfreellm.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'free-ai',messages:msgs}),signal:ctl?ctl.signal:undefined})}
   if(!r.ok)throw new Error('ai '+r.status);
   var j=await r.json();
   var t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
