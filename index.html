@@ -135,6 +135,7 @@ main{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
 #call.mini #cn{top:8px;left:8px;padding:4px 8px}
 #call.mini #cv{width:44px!important;height:58px!important;top:8px!important;right:8px!important}
 #wp{z-index:35}
+.m audio{width:220px;max-width:100%}.m video{width:240px;max-width:100%;border-radius:12px;display:block}.grid video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#000}#micb.rec{background:#e53935;color:#fff}
 #gr{white-space:pre-wrap;font-size:14px;line-height:1.45;margin-top:8px;color:#fff}
 header{flex-wrap:nowrap;gap:4px}
 header b{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -154,7 +155,7 @@ header .gg{font:700 19px Arial,sans-serif;color:#fff;background:none;-webkit-tex
 <header><b id="ttl">💖 Special</b><span><button onclick="openWeb('yt')" title="YouTube"><svg width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="5" fill="#f00"/><path d="M10 5l7 4-7 4z" fill="#fff"/></svg></button><button onclick="openWeb('g')" title="Google"><span class="gg">G</span></button><button onclick="openDoodle()" title="Doodle"><svg class="icn" viewBox="0 0 24 24"><path d="M14 5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg></button><button onclick="nextBg()" title="Change background"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c4 0 2-4 5-4"/></svg></button><button onclick="startCall(true)" title="Video call"><svg class="icn" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg></button><button onclick="startCall(false)" title="Voice call"><svg class="icn" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></button><button onclick="lockNow()" title="Lock"><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></span></header>
 <main>
 <section class="tab on" id="t-us"><div id="us"></div></section><section class="tab" id="t-chat"><div id="pair"></div><div id="chatv"><div class="msgs" id="msgs"></div>
-<div class="row"><button class="btn g" id="who">As: Me</button><button class="btn g" id="doo" title="Doodle">🖌️</button><input id="mi" placeholder="Type a message"><button class="btn" id="send">Send</button></div></div></section>
+<div class="row"><button class="btn g" id="who">As: Me</button><button class="btn g" id="doo" title="Doodle"><svg class="icn" viewBox="0 0 24 24"><path d="M14 5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg></button><label class="btn g" title="Send photo or video" style="display:inline-flex;align-items:center;cursor:pointer"><svg class="icn" viewBox="0 0 24 24"><path d="m20 12.5-8.2 8.2a5.5 5.5 0 0 1-7.8-7.8L12 4.9a3.7 3.7 0 0 1 5.2 5.2l-7.9 7.9a1.8 1.8 0 0 1-2.6-2.6l7-7"/></svg><input type="file" id="att" accept="image/*,video/*" hidden></label><button class="btn g" id="micb" title="Voice note"><svg class="icn" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="mi" placeholder="Type a message"><button class="btn" id="send">Send</button></div></div></section>
 
 <section class="tab" id="t-notes"><h3>Special moments</h3>
 <div class="row" style="margin:0 0 12px"><textarea id="ni" rows="2" placeholder="Write a memory…"></textarea><button class="btn" id="na">Add</button></div><div class="row" style="margin:0 0 12px;align-items:center"><span class="mu">🔒 Time capsule: open on</span><input type="date" id="nu"></div><div id="nl"></div></section>
@@ -162,7 +163,7 @@ header .gg{font:700 19px Arial,sans-serif;color:#fff;background:none;-webkit-tex
 <section class="tab" id="t-plan"><div class="card"><b>Days together</b><div class="mu">Pick your start date</div><div class="row"><input type="date" id="sd"></div><h3 id="dt" style="color:var(--pk)"></h3></div>
 <h3>Reminders &amp; dates</h3><div class="row" style="margin:0 0 12px"><input id="ri" placeholder="Anniversary, date night…"><input type="date" id="rd" style="flex:0 0 140px"><button class="btn" id="ra">Add</button></div><div id="rl"></div></section>
 
-<section class="tab" id="t-album"><h3>Our album</h3><div class="row" style="margin:0 0 12px"><label class="btn">📷 Add photo<input type="file" id="ph" accept="image/*" capture="environment" hidden></label></div><div class="grid" id="ag"></div><p class="mu">Tap a photo to save it to your own device.</p></section>
+<section class="tab" id="t-album"><h3>Our album</h3><div class="row" style="margin:0 0 12px"><label class="btn">Add photo / video<input type="file" id="ph" accept="image/*,video/*" hidden></label></div><div class="grid" id="ag"></div><p class="mu">This album is only for you two. Tap any photo or video to download it in the quality it was saved.</p></section>
 
 <section class="tab" id="t-play"><div class="card"><h3>💘 Truth or Love</h3><div id="tq" style="min-height:44px">Tap the button for a question.</div><div class="row"><button class="btn" id="tb">New question</button></div></div>
 <div class="card"><h3>🤔 Would you rather</h3><div id="wq" style="min-height:44px">Tap for a dilemma.</div><div class="row"><button class="btn" id="wb">Next</button></div></div>
@@ -234,9 +235,9 @@ $('sd').onchange=function(){start=this.value;sv('start',start);dp()};
 $('ra').onclick=function(){var t=$('ri').value.trim(),d=$('rd').value;if(!t||!d)return;rems.push({t:t,d:d});sv('rems',rems);$('ri').value='';dp()};
 $('rl').onclick=function(e){var i=e.target.dataset.i;if(i!=null){rems.splice(i,1);sv('rems',rems);dp()}};
 /* album */
-function da(){$('ag').innerHTML=pics.map(function(p,i){return '<img src="'+p+'" data-i="'+i+'" alt="photo">'}).join('')}
+function da(){$('ag').innerHTML=pics.map(function(x,i){var o=(typeof x==='string')?{p:x}:x;return o.v?'<video src="'+o.v+'" data-i="'+i+'" muted playsinline preload="metadata"></video>':'<img src="'+o.p+'" data-i="'+i+'" alt="photo">'}).join('')||'<p class="mu">No photos or videos yet. Add your first memory 💞</p>'}
 $('ph').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),k=Math.min(1,600/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pics.unshift(c.toDataURL('image/jpeg',.7));sv('pics',pics);da()};im.src=r.result};r.readAsDataURL(f);this.value=''};
-$('ag').onclick=function(e){var i=e.target.dataset.i;if(i==null)return;var a=document.createElement('a');a.href=pics[i];a.download='special-'+Date.now()+'.jpg';a.click()};
+$('ag').onclick=function(e){var i=e.target.dataset.i;if(i==null)return;var x=pics[i],o=(typeof x==='string')?{p:x}:x;var a=document.createElement('a');a.href=o.v||o.p;a.download='astute-'+Date.now()+(o.v?'.mp4':'.jpg');a.click();toast('Downloading in saved quality 💞')};
 /* games */
 var Q=['What was your first thought when you saw me?','What is one thing I do that always makes you smile?','Where is our dream trip?','What song reminds you of us?','Describe our perfect lazy Sunday.','What is your favorite memory of us?','Truth: what is something you have never told me?','Love dare: send me a voice note saying why you love me.','What nickname would you give me for life?','What do you want us to do together this year?'];
 $('tb').onclick=function(){$('tq').textContent=Q[Math.floor(Math.random()*Q.length)];burst('💘',3)};
@@ -365,7 +366,7 @@ function openChat(p){PT=p;CH=[ME,p].sort().join('-');names=[ME,p];u2.forEach(fun
  u2.push(DB.collection(b+'/msgs').orderBy('d','asc').limit(300).onSnapshot(function(s){msgs=s.docs.map(function(d){var x=d.data();return{w:x.f===ME?0:1,t:x.t,g:x.g,d:x.d}});dm()},function(){}));
  u2.push(DB.collection(b+'/notes').orderBy('d','desc').limit(100).onSnapshot(function(s){notes=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});dn()},function(){}));
  u2.push(DB.collection(b+'/rems').limit(100).onSnapshot(function(s){rems=s.docs.map(function(d){var x=d.data();x.id=d.id;return x});dp()},function(){}));
- u2.push(DB.collection(b+'/pics').orderBy('d','desc').limit(40).onSnapshot(function(s){pics=s.docs.map(function(d){return d.data().p});da()},function(){}));
+ u2.push(DB.collection(b+'/pics').orderBy('d','desc').limit(60).onSnapshot(function(s){pics=s.docs.map(function(d){var x=d.data();return{p:x.p||'',v:x.v||'',d:x.d}});da()},function(){}));
  u2.push(DB.doc(b).onSnapshot(function(s){start=(s.exists&&s.data().start)||'';dp()},function(){}));render()}
 function closeChat(){CH=null;PT=null;u2.forEach(function(f){f()});u2=[];msgs=ld('msgs',[]);notes=ld('notes',[]);rems=ld('rems',[]);pics=ld('pics',[]);start=ld('start','');names=ld('names',['Me','Her']);dm();dn();dp();da();render()}
 $('pair').onclick=async function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
@@ -385,7 +386,15 @@ $('nl').onclick=function(e){var i=e.target.dataset.i;if(i==null)return;if(CH)DB.
 $('ra').onclick=function(){var t=$('ri').value.trim(),d=$('rd').value;if(!t||!d)return;$('ri').value='';if(CH)DB.collection('chats/'+CH+'/rems').add({t:t,d:d});else{rems.push({t:t,d:d});sv('rems',rems);dp()}};
 $('rl').onclick=function(e){var i=e.target.dataset.i;if(i==null)return;if(CH)DB.doc('chats/'+CH+'/rems/'+rems[i].id).delete();else{rems.splice(i,1);sv('rems',rems);dp()}};
 $('sd').onchange=function(){start=this.value;if(CH)DB.doc('chats/'+CH).set({start:start});else{sv('start',start);dp()}};
-$('ph').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),k=Math.min(1,520/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);var u=c.toDataURL('image/jpeg',.6);if(CH)DB.collection('chats/'+CH+'/pics').add({p:u,d:Date.now()});else{pics.unshift(u);sv('pics',pics);da()}};im.src=r.result};r.readAsDataURL(f);this.value=''};
+$('ph').onchange=function(){var f=this.files[0];this.value='';if(!f)return;
+ function save(o){if(CH){DB.collection('chats/'+CH+'/pics').add(o).then(function(){toast('Saved to your private album 💞')}).catch(function(){toast('Album me save nahi hua — internet check karo 📵')})}
+  else{pics.unshift(o);try{sv('pics',pics)}catch(e){}da();toast('Saved to album 💞')}}
+ if(f.type.indexOf('image/')===0){toast('Saving photo in high quality…');
+  var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),k=Math.min(1,1600/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);save({p:c.toDataURL('image/jpeg',.85),d:Date.now()})};im.src=r.result};r.readAsDataURL(f)}
+ else if(f.type.indexOf('video/')===0){
+  if(f.size>15*1024*1024){toast('Video too big — keep album videos under 15 MB 🎬');return}
+  toast('Saving video in original quality…');var r2=new FileReader();r2.onload=function(){save({v:r2.result,d:Date.now()})};r2.readAsDataURL(f)}
+ else toast('Only photo or video please')};
 
 /* ---- Supabase backend shim: keeps the original UI code working ---- */
 var SB = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -629,8 +638,42 @@ $('call').addEventListener('dblclick',function(e){if(Date.now()-tl>800&&!e.targe
 addEventListener('devicemotion',function(e){var a=e.accelerationIncludingGravity;if(!a||$('call').style.display!=='flex')return;var m=Math.abs(a.x)+Math.abs(a.y)+Math.abs(a.z);if(m>38&&Date.now()-lastShake>1200){lastShake=Date.now();fxrun('🎉')}});
 /* toast, lightbox, doodles in chat */
 function toast(t){var d=$('toast');d.textContent=t;d.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){d.classList.remove('on')},2800)}
-function dm(){var h='';msgs.forEach(function(m){var d=new Date(m.d);h+='<div class="m '+(m.w?'her':'me')+(m.g&&!m.t?' gm':'')+'">'+(m.g?'<img src="'+m.g+'" alt="doodle" data-z="1">':'')+esc(m.t||'')+'<small>'+(m.w?esc(names[1]):esc(names[0]))+' · '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+'</small></div>'});$('msgs').innerHTML=h;var mm=document.querySelector('main');mm.scrollTop=mm.scrollHeight}
+function mediaHtml(g){if(!g)return '';if(g.indexOf('data:audio')===0)return '<audio controls src="'+g+'"></audio>';if(g.indexOf('data:video')===0)return '<video controls playsinline src="'+g+'"></video>';return '<img src="'+g+'" alt="photo" data-z="1">'}
+function dm(){var h='';msgs.forEach(function(m){var d=new Date(m.d);h+='<div class="m '+(m.w?'her':'me')+(m.g&&!m.t&&m.g.indexOf('data:image')===0?' gm':'')+'">'+mediaHtml(m.g)+esc(m.t||'')+'<small>'+(m.w?esc(names[1]):esc(names[0]))+' · '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+'</small></div>'});$('msgs').innerHTML=h;var mm=document.querySelector('main');mm.scrollTop=mm.scrollHeight}
 $('msgs').onclick=function(e){if(e.target.dataset.z){$('lb').innerHTML='<img src="'+e.target.src+'" alt="">';$('lb').classList.add('on')}};$('lb').onclick=function(){this.classList.remove('on')};
+/* photo / video / voice notes in chat */
+function sendMedia(u,label){
+ if(CH){msgs.push({w:0,t:'',g:u,d:Date.now()});dm();
+  DB.collection('chats/'+CH+'/msgs').add({f:ME,t:'',g:u,d:Date.now()})
+  .then(function(r){if(r&&r.error)toast(label+' nahi gaya — internet check karo 📵');else toast(label+' sent 💞')})
+  .catch(function(){toast(label+' nahi gaya — internet check karo 📵')})}
+ else if(!DB){msgs.push({w:who,t:'',g:u,d:Date.now()});sv('msgs',msgs);dm();toast(label+' added')}
+ else toast('Connect with your person first 💌');
+}
+function readFile(f,cb){var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}
+function photoData(f,max,q,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement('canvas'),k=Math.min(1,max/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',q))};im.src=r.result};r.readAsDataURL(f)}
+$('att').onchange=function(){var f=this.files[0];this.value='';if(!f)return;
+ if(f.type.indexOf('image/')===0){toast('Sending photo…');photoData(f,1280,.82,function(u){sendMedia(u,'Photo')})}
+ else if(f.type.indexOf('video/')===0){
+  if(f.size>10*1024*1024){toast('Video too big — keep it under 10 MB 🎬');return}
+  toast('Sending video…');readFile(f,function(u){sendMedia(u,'Video')})}
+ else toast('Only photo or video please')};
+var rec=null,recChunks=[],recTimer=null;
+$('micb').onclick=function(){
+ if(rec&&rec.state==='recording'){rec.stop();return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){toast('Voice recording is not supported in this browser 🎤');return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+  recChunks=[];rec=new MediaRecorder(s);
+  rec.ondataavailable=function(e){if(e.data.size)recChunks.push(e.data)};
+  rec.onstop=function(){clearTimeout(recTimer);$('micb').classList.remove('rec');
+   s.getTracks().forEach(function(t){t.stop()});
+   var blob=new Blob(recChunks,{type:rec.mimeType||'audio/webm'});
+   if(blob.size<800){toast('Too short — tap mic, speak, tap again 🎤');return}
+   readFile(blob,function(u){sendMedia(u,'Voice note')})};
+  rec.start();$('micb').classList.add('rec');toast('Recording… tap mic again to send 🎤');
+  recTimer=setTimeout(function(){if(rec&&rec.state==='recording')rec.stop()},120000);
+ }).catch(function(){toast('Mic permission needed for voice notes 🎤')});
+};
 $('dsend').onclick=function(){var u=dc.toDataURL('image/jpeg',.7);
  function post(){DB.collection('chats/'+CH+'/msgs').add({f:ME,t:'',g:u,d:Date.now()});go($('nav').querySelector('button'));toast('Doodle sent ✨')}
  if(CH)post();
