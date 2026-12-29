@@ -155,7 +155,7 @@ header .gg{font:700 19px Arial,sans-serif;color:#fff;background:none;-webkit-tex
 <header><b id="ttl">💖 Special</b><span><button onclick="openWeb('yt')" title="YouTube"><svg width="26" height="18" viewBox="0 0 26 18"><rect width="26" height="18" rx="5" fill="#f00"/><path d="M10 5l7 4-7 4z" fill="#fff"/></svg></button><button onclick="openWeb('g')" title="Google"><span class="gg">G</span></button><button onclick="openDoodle()" title="Doodle"><svg class="icn" viewBox="0 0 24 24"><path d="M14 5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg></button><button onclick="nextBg()" title="Change background"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c4 0 2-4 5-4"/></svg></button><button onclick="startCall(true)" title="Video call"><svg class="icn" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5 21.5 7v10l-6-3.5"/></svg></button><button onclick="startCall(false)" title="Voice call"><svg class="icn" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></button><button onclick="lockNow()" title="Lock"><svg class="icn" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></span></header>
 <main>
 <section class="tab on" id="t-us"><div id="us"></div></section><section class="tab" id="t-chat"><div id="pair"></div><div id="chatv"><div class="msgs" id="msgs"></div>
-<div class="row" style="margin:0 0 6px"><input id="cs" placeholder="Search in chat…"><button class="btn g" id="csb">Find</button></div><div id="replybar" class="mu" style="display:none;padding:4px"></div><div id="typing" class="mu" style="min-height:18px;padding:2px 4px"></div><div class="row"><button class="btn g" id="who">As: Me</button><button class="btn g" id="doo" title="Doodle"><svg class="icn" viewBox="0 0 24 24"><path d="M14 5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg></button><label class="btn g" title="Send photo or video" style="display:inline-flex;align-items:center;cursor:pointer"><svg class="icn" viewBox="0 0 24 24"><path d="m20 12.5-8.2 8.2a5.5 5.5 0 0 1-7.8-7.8L12 4.9a3.7 3.7 0 0 1 5.2 5.2l-7.9 7.9a1.8 1.8 0 0 1-2.6-2.6l7-7"/></svg><input type="file" id="att" accept="image/*,video/*" hidden></label><button class="btn g" id="micb" title="Voice note"><svg class="icn" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="mi" placeholder="Type a message"><button class="btn" id="send">Send</button></div></div></section>
+<div class="row" style="margin:0 0 6px"><input id="cs" placeholder="Search in chat…"><button class="btn g" id="csb">Find</button></div><div id="replybar" class="mu" style="display:none;padding:4px"></div><div id="typing" class="mu" style="min-height:18px;padding:2px 4px"></div><div class="row"><button class="btn g" id="who">As: Me</button><button class="btn g" id="doo" title="Doodle"><svg class="icn" viewBox="0 0 24 24"><path d="M14 5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg></button><label class="btn g" title="Send photo or video" style="display:inline-flex;align-items:center;cursor:pointer"><svg class="icn" viewBox="0 0 24 24"><path d="m20 12.5-8.2 8.2a5.5 5.5 0 0 1-7.8-7.8L12 4.9a3.7 3.7 0 0 1 5.2 5.2l-7.9 7.9a1.8 1.8 0 0 1-2.6-2.6l7-7"/></svg><input type="file" id="att" accept="image/*,video/*" hidden></label><button class="btn g" id="camb2" title="Vanish camera"><svg class="icn" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="btn g" id="micb" title="Voice note"><svg class="icn" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><input id="mi" placeholder="Type a message"><button class="btn" id="send">Send</button></div></div></section>
 
 <section class="tab" id="t-notes"><h3>Special moments</h3>
 <div class="row" style="margin:0 0 12px"><textarea id="ni" rows="2" placeholder="Write a memory…"></textarea><button class="btn" id="na">Add</button></div><div class="row" style="margin:0 0 12px;align-items:center"><span class="mu">🔒 Time capsule: open on</span><input type="date" id="nu"></div><div id="nl"></div></section>
@@ -184,10 +184,24 @@ header .gg{font:700 19px Arial,sans-serif;color:#fff;background:none;-webkit-tex
 <div id="asp"><div class="ah"><b>✦ Astute</b><button id="asx">✕</button></div><div id="am"></div><div class="row"><input id="ai" placeholder="Ask Astute anything"><button class="btn" id="asd">Ask</button></div></div>
 <div id="dd"><div class="dt"><button class="btn g" id="dx">✕</button><b>Doodle</b><button class="btn" id="dsend">Send</button></div><canvas id="dc" width="480" height="640"></canvas><div class="dtools"><div id="dcol"></div><input type="range" id="dsz" min="2" max="26" value="6"><button class="btn g" id="dund">↩</button><button class="btn g" id="dclr">🗑</button></div></div>
 <div id="wp"><div class="ah2"><button data-w="yt" class="on">▶ YouTube</button><button data-w="g">G Google</button><button id="wx">✕</button></div><div id="w-yt"><div class="row"><input id="yi" placeholder="Paste a YouTube link, or type to search"><button class="btn" id="yg">Play</button></div><div id="yf"></div><a id="yo" target="_blank" rel="noopener">Open in YouTube ↗</a><label><input type="checkbox" id="ysh" checked> Share this video with my person</label></div><div id="w-g" style="display:none"><div class="row"><input id="gi" placeholder="Search anything together"><button class="btn" id="gg">Search</button></div><div id="gr"></div><a id="go2" target="_blank" rel="noopener">Open in Google ↗</a></div></div>
+<div id="vcam" style="display:none;position:fixed;inset:0;background:#000;z-index:80;flex-direction:column">
+<video id="vcv" autoplay playsinline muted style="flex:1;width:100%;object-fit:cover;transform:scaleX(-1)"></video>
+<img id="vcp" style="display:none;flex:1;width:100%;object-fit:contain;background:#000">
+<video id="vcprev" playsinline controls style="display:none;flex:1;width:100%;object-fit:contain;background:#000"></video>
+<div id="vchint" style="color:#fff;text-align:center;padding:10px">Tap = photo · Hold = video</div>
+<div id="vcbtns" style="display:flex;gap:10px;justify-content:center;align-items:center;padding:14px">
+<button class="btn g" id="vcx">✕</button>
+<button id="vcshot" style="width:72px;height:72px;border-radius:50%;border:5px solid #fff;background:#ff5c8a;cursor:pointer"></button>
+<button class="btn g" id="vcflip">Flip</button></div>
+<div id="vcsend" style="display:none;gap:10px;justify-content:center;padding:14px;flex-wrap:wrap">
+<button class="btn" data-v="5">Vanish 5s</button><button class="btn" data-v="10">Vanish 10s</button>
+<button class="btn" data-v="0">Keep it</button><button class="btn g" id="vcretake">Retake</button></div></div>
+<div id="vview" style="display:none;position:fixed;inset:0;background:#000;z-index:90;flex-direction:column;align-items:center;justify-content:center">
+<div id="vvcount" style="color:#fff;font-size:22px;padding:12px"></div><div id="vvbody" style="max-width:100%"></div></div>
 <div id="toast"></div><div id="lb"></div>
 <div id="ob"><div class="obc"><div id="obe">💞</div><h2 id="obt"></h2><p id="obp"></p><div id="obd"></div><button class="btn" id="obn">Next</button></div></div>
 <div id="call"><video id="cv" autoplay playsinline muted></video><div id="cn"><div style="font-size:60px">💞</div><div id="cname"></div><div class="mu" id="cst" style="color:#fff9"></div></div>
-<div id="fxh">double-tap ❤️ · two fingers 😘 · swipe up 🌹 · shake 🎉</div><div id="fxbar"></div><div class="ctl"><button id="fxb" title="Heart effect"><svg class="icn" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.5 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.9-8.5 10.9-8.5 10.9z"/></svg></button><button id="fx2" title="Sparkles"><svg class="icn" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button><button class="end" id="endc" title="End call"><span style="display:inline-flex;transform:rotate(135deg)"><svg class="icn" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span></button></div></div>
+<div id="fxh">🫶 heart hands · 😘 flying kiss · 👍 thumbs up · ✌️ peace · 👋 wave</div><div id="fxbar" style="display:none"></div><div class="ctl"><button id="fxb" title="Heart effect"><svg class="icn" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.5 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.9-8.5 10.9-8.5 10.9z"/></svg></button><button id="fx2" title="Sparkles"><svg class="icn" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button><button class="end" id="endc" title="End call"><span style="display:inline-flex;transform:rotate(135deg)"><svg class="icn" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span></button></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -589,9 +603,15 @@ async function ask(){var v=$('ai').value.trim();if(!v)return;$('ai').value='';am
  if(/who made you|who created you|who built you|who developed you|your (creator|developer|owner|maker)|kisne banaya|banaya kisne|who is yash|yash kaun/i.test(v)){amsg('a',localBrain(v));return}
  var rem=v.match(/^(?:astute[, ]*)?(?:yaad rakh(?:o|na)?|remember|note kar(?:o|na)?|save kar(?:o|na)?)[,: ]+(.+)$/i);
  if(rem){saveMem(rem[1]);amsg('a','Yaad rakh liya ✦\n“'+rem[1]+'”\nBaad me koi bhi related shabd bolna — jaise money, dress, ya naam — main dhundh ke dunga.');return}
- var isSearch=/search|dhund|dhoond|yaad hai|bola tha|boli thi|kya tha|kitne|kab |related/i.test(v)||v.split(/\s+/).length<=4;
+ var isSearch=/search|dhund|dhoond|yaad|bola|boli|kya tha|kitne|kab|last time|timing|related|khaya|khana/i.test(v)||v.split(/\s+/).length<=4;
  if(isSearch){var hits=searchMem(v);
-  if(hits.length){amsg('a','Mil gaya ✦\n'+hits.map(function(h){return '• '+h.t+'\n  ('+h.src+' · '+new Date(h.d).toLocaleDateString()+')'}).join('\n'));return}
+  if(hits.length){var box=amsg('a','Mil gaya ✦\n'+hits.map(function(h){var dt=new Date(h.d);return '• '+h.t+'\n  ('+h.src+' · '+dt.toLocaleDateString()+' '+dt.getHours()+':'+('0'+dt.getMinutes()).slice(-2)+')'}).join('\n'));
+   var top=hits[0];
+   if(top.i!=null){var jb=document.createElement('button');jb.className='btn';jb.textContent='Woh message dikhao ↗';jb.style.marginTop='8px';
+    jb.onclick=function(){$('asp').classList.remove('on');var nb=document.querySelector('#nav button[data-t="chat"]');if(nb)nb.click();
+     setTimeout(function(){var el=document.querySelector('#msgs .m[data-i="'+top.i+'"]');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='3px solid #ffd166';setTimeout(function(){el.style.outline=''},3000)}},350)};
+    box.appendChild(document.createElement('br'));box.appendChild(jb)}
+   return}
   if(/search|dhund|dhoond|yaad hai|bola tha|boli thi/i.test(v)){amsg('a','Mujhe isse related kuch yaad nahi aaya. Pehle mujhe batao “Astute yaad rakh, …” bolke, phir main kabhi nahi bhoolunga.');return}}
  if(v.length>18&&v.indexOf('?')<0)saveMem(v);
  var wait=amsg('a','Thinking…');
@@ -649,7 +669,7 @@ var FXL=[['💗','Hearts'],['😘','Kiss'],['🌹','Roses'],['🎉','Confetti'],
 function mk(c,t,s2){var s=document.createElement('div');s.className=c;s.textContent=t;s.style.cssText=s2||'';document.body.appendChild(s);setTimeout(function(){s.remove()},3400);return s}
 function rain(e,n){for(var i=0;i<n;i++)(function(i){setTimeout(function(){mk('fx fall',e,'left:'+R(2,94)+'%;top:-40px;bottom:auto;font-size:'+R(22,40)+'px;animation-duration:'+R(2,3.2)+'s')},i*110)})(i)}
 function conf(){var cs=['#ff5c9a','#ffd166','#7bf1a8','#6ab0ff','#c77dff'];for(var i=0;i<40;i++)(function(i){setTimeout(function(){mk('fx fall','','left:'+R(0,98)+'%;top:-20px;bottom:auto;width:9px;height:14px;background:'+cs[i%5]+';animation-duration:'+R(1.8,3)+'s')},i*45)})(i)}
-function fxrun(k){if(k==='💗')burst('💗',16);else if(k==='😘'){mk('bigfx','😘');burst('💋',10)}else if(k==='🌹')rain('🌹',22);else if(k==='🎉')conf();else if(k==='🔥')burst('🔥',14);else if(k==='✨')burst('✨',18);else if(k==='💌')mk('bigfx txt','I love you ❤️')}
+function fxrun(k,remote){if(!remote&&window.__fxBroadcast)window.__fxBroadcast(k);if(k==='💗')burst('💗',16);else if(k==='😘'){mk('bigfx','😘');burst('💋',10)}else if(k==='🌹')rain('🌹',22);else if(k==='🎉')conf();else if(k==='🔥')burst('🔥',14);else if(k==='✨')burst('✨',18);else if(k==='💌')mk('bigfx txt','I love you ❤️')}
 $('fxbar').innerHTML=FXL.map(function(f){return '<button data-k="'+f[0]+'">'+f[0]+'<small>'+f[1]+'</small></button>'}).join('');
 $('fxbar').onclick=function(e){var b=e.target.closest('button');if(!b)return;fxrun(b.dataset.k);if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission&&!fxrun.p){fxrun.p=1;DeviceMotionEvent.requestPermission().catch(function(){})}};
 $('call').addEventListener('touchstart',function(e){if(e.target.closest('.ctl,#fxbar'))return;if(e.touches.length===2){fxrun('😘');return}var t=e.touches[0],n=Date.now();sy=t.clientY;st=n;if(n-tl<320)fxrun('💗');tl=n},{passive:true});
@@ -661,7 +681,13 @@ function toast(t){var d=$('toast');d.textContent=t;d.classList.add('on');clearTi
 function mediaHtml(g){if(!g)return '';if(g.indexOf('data:audio')===0)return '<audio controls src="'+g+'"></audio>';if(g.indexOf('data:video')===0)return '<video controls playsinline src="'+g+'"></video>';return '<img src="'+g+'" alt="photo" data-z="1">'}
 function dm(){var h='',lastOwn=-1;msgs.forEach(function(m,i){if(!m.w)lastOwn=i});
  msgs.forEach(function(m,i){var d=new Date(m.d);var tick=(!m.w&&i===lastOwn)?(window.__partnerSeen&&window.__partnerSeen>=m.d?' · <span style="color:#7dd3fc;font-weight:700">✓✓ Seen</span>':' · ✓ Sent'):'';
- h+='<div data-i="'+i+'" class="m '+(m.w?'her':'me')+(m.g&&!m.t&&m.g.indexOf('data:image')===0?' gm':'')+'">'+mediaHtml(m.g)+esc(m.t||'')+'<small>'+(m.w?esc(names[1]):esc(names[0]))+' · '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+tick+'</small></div>'});
+ var body;
+ if(m.t&&m.t.indexOf('__vanish:')===0){var secs=+m.t.split(':')[1]||5;
+  if(window.__vanished&&window.__vanished[m.d])body='👻 Vanished';
+  else if(m.w)body='<button class="btn" data-vanish="'+i+'">👻 Tap to view · '+secs+'s</button>';
+  else body='👻 Vanish '+(m.g&&m.g.indexOf('data:video')===0?'video':'photo')+' sent · '+secs+'s'+((window.__vopened&&window.__vopened[m.d])?' · opened':'');
+ }else body=mediaHtml(m.g)+esc(m.t||'');
+ h+='<div data-i="'+i+'" class="m '+(m.w?'her':'me')+(m.g&&!m.t&&m.g.indexOf('data:image')===0?' gm':'')+'">'+body+'<small>'+(m.w?esc(names[1]):esc(names[0]))+' · '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2)+tick+'</small></div>'});
  markSeen();$('msgs').innerHTML=h;var mm=document.querySelector('main');mm.scrollTop=mm.scrollHeight}
 $('msgs').onclick=function(e){if(e.target.dataset.z){$('lb').innerHTML='<img src="'+e.target.src+'" alt="">';$('lb').classList.add('on')}};$('lb').onclick=function(){this.classList.remove('on')};
 /* photo / video / voice notes in chat */
@@ -777,7 +803,8 @@ var mems=ld('mems',[]);
 var SYN=[['money','paisa','paise','rupees','rs','₹','cash','liye','diye','kharcha','price','cost'],
  ['dress','kapde','clothes','outfit','frock','suit'],
  ['red','laal','lal'],['shopping','myntra','amazon','flipkart','order','bought','khareeda','liya'],
- ['birthday','janamdin'],['gift','tohfa'],['food','khana','pizza','burger'],
+ ['birthday','janamdin'],['gift','tohfa'],['food','khana','khaya','khayi','khate','lunch','dinner','breakfast','nashta','pizza','burger','roti','chawal','rice','dal','sabzi','chai','coffee','maggi','biryani'],
+ ['sleep','soya','soyi','neend','uth','utha','uthi','wake'],['study','padhai','padha','class','lecture'],['sad','dukhi','rona','roya','upset','naraz'],['happy','khush','hasa','hasi'],['sick','bimar','bukhar','fever','dard','pain'],['home','ghar','hostel','room'],['travel','gaya','gayi','trip','train','bus'],
  ['movie','film'],['date','milna','meeting'],['exam','paper','test'],['college','class']];
 function memWords(t){var w=t.toLowerCase().replace(/[^a-z0-9₹ ]/g,' ').split(/\s+/).filter(function(x){return x.length>2});
  var out=w.slice();
@@ -794,8 +821,8 @@ function saveMem(text){
 function searchMem(q){
  var hits=[];
  mems.forEach(function(m){var sc=memScore(q,m.t);if(sc>=2)hits.push({sc:sc,t:m.t,d:m.d,src:'memory'})});
- msgs.forEach(function(m){if(!m.t)return;var sc=memScore(q,m.t);if(sc>=3)hits.push({sc:sc,t:m.t,d:m.d,src:m.w?'her message':'your message'})});
- hits.sort(function(a,b){return b.sc-a.sc||b.d-a.d});
+ msgs.forEach(function(m,i){if(!m.t||m.t.indexOf('__vanish')===0)return;var sc=memScore(q,m.t);if(sc>=2)hits.push({sc:sc,t:m.t,d:m.d,i:i,src:m.w?'her message':'your message'})});
+ if(/last|kab|timing|recent|abhi/.test(q.toLowerCase()))hits.sort(function(a,b){return b.d-a.d});else hits.sort(function(a,b){return b.sc-a.sc||b.d-a.d});
  return hits.slice(0,5);
 }
 var _ocMem=openChat;openChat=function(p){_ocMem(p);
@@ -806,6 +833,90 @@ var _ocMem=openChat;openChat=function(p){_ocMem(p);
   mems.sort(function(a,b){return b.d-a.d});
  },function(){}));
 };
+/* vanish camera + vanish viewing */
+window.__vanished=ld('vanished',{});window.__vopened={};
+var _ocVan=openChat;openChat=function(p){_ocVan(p);
+ u2.push(DB.collection('chats/'+CH+'/vanishview').limit(100).onSnapshot(function(s){
+  s.docs.forEach(function(d){var x=d.data();window.__vopened[x.d]=1;
+   if(x.by===ME&&!window.__vanished[x.d]){window.__vanished[x.d]=1;sv('vanished',window.__vanished)}});
+  dm();
+ },function(){}));
+};
+$('msgs').addEventListener('click',function(e){
+ var b=e.target.closest('[data-vanish]');if(!b)return;
+ var m=msgs[+b.dataset.vanish];if(!m)return;
+ var secs=+m.t.split(':')[1]||5;
+ var vv=$('vview');vv.style.display='flex';
+ $('vvbody').innerHTML=m.g.indexOf('data:video')===0
+  ?'<video autoplay playsinline src="'+m.g+'" style="max-width:100%;max-height:75vh"></video>'
+  :'<img src="'+m.g+'" style="max-width:100%;max-height:75vh">';
+ if(CH)DB.collection('chats/'+CH+'/vanishview').add({d:m.d,by:ME,at:Date.now()}).catch(function(){});
+ var left=secs;$('vvcount').textContent='👻 '+left+'s';
+ var iv=setInterval(function(){left--;$('vvcount').textContent='👻 '+Math.max(left,0)+'s';
+  if(left<=0){clearInterval(iv);vv.style.display='none';$('vvbody').innerHTML='';
+   window.__vanished[m.d]=1;sv('vanished',window.__vanished);dm()}},1000);
+});
+var vcStream=null,vcData=null,vcFacing='user',vcRec=null,vcChunks=[],vcHoldT=null,vcHolding=false;
+function vcStop(){if(vcStream){vcStream.getTracks().forEach(function(t){t.stop()});vcStream=null}}
+function vcOpen(){
+ if(!CH){toast('Connect with your person first 💌');return}
+ $('vcam').style.display='flex';$('vcv').style.display='block';
+ $('vcp').style.display='none';$('vcprev').style.display='none';
+ $('vcbtns').style.display='flex';$('vcsend').style.display='none';
+ $('vchint').textContent='Tap = photo · Hold = video';
+ navigator.mediaDevices.getUserMedia({video:{facingMode:vcFacing},audio:true})
+ .then(function(s){vcStream=s;$('vcv').srcObject=s;$('vcv').style.transform=vcFacing==='user'?'scaleX(-1)':'none'})
+ .catch(function(){toast('Camera permission needed 📷');$('vcam').style.display='none'});
+}
+function vcPreview(data,isVideo){
+ vcData=data;vcStop();
+ $('vcv').style.display='none';$('vcbtns').style.display='none';
+ $('vcsend').style.display='flex';
+ $('vchint').textContent='Kitni der dikhe?';
+ if(isVideo){$('vcp').style.display='none';var pv=$('vcprev');pv.src=data;pv.style.display='block';pv.play().catch(function(){})}
+ else{$('vcprev').style.display='none';var im=$('vcp');im.src=data;im.style.display='block'}
+}
+$('camb2').onclick=vcOpen;
+$('vcx').onclick=function(){vcStop();$('vcam').style.display='none'};
+$('vcflip').onclick=function(){vcFacing=vcFacing==='user'?'environment':'user';vcStop();vcOpen()};
+$('vcretake').onclick=function(){vcData=null;vcOpen()};
+var shot=$('vcshot');
+shot.addEventListener('pointerdown',function(e){e.preventDefault();vcHolding=false;
+ vcHoldT=setTimeout(function(){
+  if(!vcStream||!window.MediaRecorder)return;vcHolding=true;vcChunks=[];
+  vcRec=new MediaRecorder(vcStream);
+  vcRec.ondataavailable=function(ev){if(ev.data.size)vcChunks.push(ev.data)};
+  vcRec.onstop=function(){var blob=new Blob(vcChunks,{type:vcRec.mimeType||'video/webm'});
+   if(blob.size>10*1024*1024){toast('Video too big — chhota rakho 🎬');vcOpen();return}
+   readFile(blob,function(u){vcPreview(u,true)})};
+  vcRec.start();$('vchint').textContent='🔴 Recording… chhodo to rukega';
+  setTimeout(function(){if(vcRec&&vcRec.state==='recording')vcRec.stop()},30000);
+ },350);
+});
+shot.addEventListener('pointerup',function(){
+ clearTimeout(vcHoldT);
+ if(vcHolding){if(vcRec&&vcRec.state==='recording')vcRec.stop();vcHolding=false;return}
+ var v=$('vcv');if(!v.videoWidth)return;
+ var c=document.createElement('canvas');var k=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight));
+ c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);
+ var ctx=c.getContext('2d');
+ if(vcFacing==='user'){ctx.translate(c.width,0);ctx.scale(-1,1)}
+ ctx.drawImage(v,0,0,c.width,c.height);
+ vcPreview(c.toDataURL('image/jpeg',.85),false);
+});
+$('vcsend').addEventListener('click',function(e){
+ var b=e.target.closest('[data-v]');if(!b||!vcData)return;
+ var secs=+b.dataset.v;
+ $('vcam').style.display='none';
+ if(secs===0){sendMedia(vcData,'Photo/video')}
+ else{
+  var d=Date.now();msgs.push({w:0,t:'__vanish:'+secs,g:vcData,d:d});dm();
+  DB.collection('chats/'+CH+'/msgs').add({f:ME,t:'__vanish:'+secs,g:vcData,d:d})
+  .then(function(r){toast(r&&r.error?'Vanish nahi gaya 📵':'👻 Vanish sent · '+secs+'s')})
+  .catch(function(){toast('Vanish nahi gaya 📵')});
+ }
+ vcData=null;
+});
 /* YouTube + Google */
 function ext(u){var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 function openWeb(w){$('wp').classList.add('on');[].forEach.call($('wp').querySelectorAll('[data-w]'),function(b){b.classList.toggle('on',b.dataset.w===w)});$('w-yt').style.display=w==='yt'?'block':'none';$('w-g').style.display=w==='g'?'block':'none'}
@@ -911,7 +1022,7 @@ function ctlUI(){
  var inc=C.state==='incoming',live=['outgoing','connecting','connected'].indexOf(C.state)>-1;
  accB.style.display=inc?'':'none';decB.style.display=inc?'':'none';
  $('endc').style.display=inc?'none':'';
- $('fxb').style.display=inc?'none':'';$('fx2').style.display=inc?'none':'';
+ $('fxb').style.display='none';$('fx2').style.display='none';
  muteB.style.display=live?'':'none';
  camB.style.display=(live&&C.video)?'':'none';
  flipB.style.display=(live&&C.video)?'':'none';
@@ -957,6 +1068,7 @@ function syncChans(){
  });
 }
 var _render=render;render=function(){_render();syncChans()};
+window.__fxBroadcast=function(k){if(C.partner&&['outgoing','connecting','connected'].indexOf(C.state)>-1)sig(C.partner,{t:'fx',k:k})};
 function sig(partner,payload){
  payload.from=ME;payload.to=partner;
  var ch=chans[partner];
@@ -1027,6 +1139,7 @@ function drainIce(){
 }
 
 function cleanup(){
+ if(window.__gestureStop)window.__gestureStop();
  clearTimers();
  if(C.pc){try{C.pc.close()}catch(e){}C.pc=null}
  if(C.local){C.local.getTracks().forEach(function(t){t.stop()});C.local=null;stream=null}
@@ -1053,7 +1166,7 @@ function startCallReal(video){
  showScreen(partner);status(video?'Video calling…':'Calling…');
  getMedia(video).then(function(s){
   if(C.state!=='outgoing') {s.getTracks().forEach(function(t){t.stop()});return}
-  C.local=s;stream=s;localPreview();ctlUI();
+  C.local=s;stream=s;localPreview();ctlUI();if(window.__gestureStart)window.__gestureStart(s);
   var ring=function(){if(C.state==='outgoing')sig(partner,{t:'ring',id:C.id,video:C.video})};
   ring();
   var iv=setInterval(ring,4000);C.timers.push(iv);
@@ -1089,7 +1202,7 @@ function acceptCall(){
  C.state='connecting';ctlUI();status('Connecting…');
  getMedia(C.video).then(function(s){
   if(C.id!==myId){s.getTracks().forEach(function(t){t.stop()});return}
-  C.local=s;stream=s;localPreview();ctlUI();
+  C.local=s;stream=s;localPreview();ctlUI();if(window.__gestureStart)window.__gestureStart(s);
   sig(partner,{t:'accept',id:myId});
  }).catch(function(){
   sig(partner,{t:'decline',id:myId,reason:'mic'});
@@ -1104,6 +1217,7 @@ function declineCall(){
 
 function onSig(partner,m){
  if(m.from!==partner||m.to!==ME)return;
+ if(m.t==='fx'){if(window.fxrun)fxrun(m.k,true);return}
  if(m.t==='ring'){onRing(partner,m);return}
  if(!C.id||m.id!==C.id||C.partner!==partner)return;
  if(m.t==='busy'){
@@ -1190,6 +1304,79 @@ var _lockNow=lockNow;
 lockNow=function(){if(C.state!=='idle')endCall(true);_lockNow()};
 window.AstuteCall={state:function(){return C.state},pc:function(){return C.pc}};
 syncChans();
+})();
+</script>
+<script>
+/* call gestures: heart hands, flying kiss, thumbs up, peace, wave, ok, rock */
+(function(){
+var hands=null,face=null,vid=null,running=false,cool={},mouth=null,waveHist=[],kissNear=0;
+function load(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function fire(k){var n=Date.now();if(cool[k]&&n-cool[k]<3500)return;cool[k]=n;if(window.fxrun)fxrun(k)}
+function extended(lm,tip,pip){return lm[tip].y<lm[pip].y-0.02}
+function onHands(res){
+ var hs=res.multiHandLandmarks||[];
+ if(!hs.length)return;
+ /* two-hand heart: index tips close, thumb tips close below */
+ if(hs.length>=2){
+  var a=hs[0],b=hs[1];
+  if(dist(a[8],b[8])<0.09&&dist(a[4],b[4])<0.11&&a[8].y<a[4].y){fire('💗');return}
+ }
+ var lm=hs[0];
+ /* finger heart: thumb tip + index tip touching, other fingers folded-ish */
+ if(dist(lm[4],lm[8])<0.045&&!extended(lm,12,10)){fire('💗');return}
+ /* flying kiss: fingertips near mouth, then move away */
+ if(mouth){
+  var near=dist(lm[8],mouth)<0.14||dist(lm[12],mouth)<0.14;
+  if(near)kissNear=Date.now();
+  else if(kissNear&&Date.now()-kissNear<900&&lm[8].y<mouth.y+0.05){kissNear=0;fire('😘');return}
+ }
+ var idx=extended(lm,8,6),mid=extended(lm,12,10),ring=extended(lm,16,14),pink=extended(lm,20,18);
+ var thumbUp=lm[4].y<lm[3].y-0.04&&lm[4].y<lm[8].y;
+ if(thumbUp&&!idx&&!mid&&!ring&&!pink){fire('🔥');return} /* thumbs up = fire */
+ if(idx&&mid&&!ring&&!pink){fire('✨');return} /* peace = stars */
+ if(idx&&pink&&!mid&&!ring){fire('🎉');return} /* rock = confetti */
+ if(idx&&mid&&ring&&pink){
+  waveHist.push({x:lm[0].x,t:Date.now()});
+  waveHist=waveHist.filter(function(w){return Date.now()-w.t<1200});
+  if(waveHist.length>6){var xs=waveHist.map(function(w){return w.x});
+   if(Math.max.apply(null,xs)-Math.min.apply(null,xs)>0.22){waveHist=[];fire('🌹');return}}
+ }
+}
+function onFace(res){
+ var f=res.multiFaceLandmarks&&res.multiFaceLandmarks[0];
+ if(f)mouth={x:(f[13].x+f[14].x)/2,y:(f[13].y+f[14].y)/2};
+}
+async function ensure(){
+ if(hands)return true;
+ try{
+  await load('https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js');
+  await load('https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js');
+  hands=new Hands({locateFile:function(f){return 'https://cdn.jsdelivr.net/npm/@mediapipe/hands/'+f}});
+  hands.setOptions({maxNumHands:2,modelComplexity:0,minDetectionConfidence:.6,minTrackingConfidence:.6});
+  hands.onResults(onHands);
+  face=new FaceMesh({locateFile:function(f){return 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/'+f}});
+  face.setOptions({maxNumFaces:1,refineLandmarks:false,minDetectionConfidence:.6,minTrackingConfidence:.6});
+  face.onResults(onFace);
+  return true;
+ }catch(e){return false}
+}
+window.__gestureStart=async function(stream){
+ if(!stream||!stream.getVideoTracks().length)return;
+ if(!(await ensure()))return;
+ vid=document.createElement('video');vid.autoplay=true;vid.playsInline=true;vid.muted=true;
+ vid.srcObject=stream;vid.play().catch(function(){});
+ running=true;var frame=0;
+ (async function loop(){
+  while(running&&vid){
+   if(vid.readyState>=2){frame++;
+    try{await hands.send({image:vid});if(frame%3===0)await face.send({image:vid})}catch(e){}
+   }
+   await new Promise(function(r){setTimeout(r,90)});
+  }
+ })();
+};
+window.__gestureStop=function(){running=false;if(vid){vid.srcObject=null;vid=null}mouth=null;waveHist=[]};
 })();
 </script>
 </body></html>
