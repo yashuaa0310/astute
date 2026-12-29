@@ -539,6 +539,7 @@ function localBrain(v){
  var s=v.toLowerCase().trim();
  if(/^(hi|hello|hey|hii+|namaste|yo)\b/.test(s))return 'Hello! I am Astute. Ask me anything — a question, an idea, or help writing something.';
  if(/how are you|kaise ho|kaisa hai|kya haal/.test(s))return 'I am doing great, thank you for asking! How are you? Ask me anything you like.';
+ if(/who made you|who created you|who built you|who developed you|your (creator|developer|owner|maker)|kisne banaya|banaya kisne|who is yash|yash kaun/.test(s))return 'A guy named Yash made this app for his beloved girlfriend. 💖 He built Astute with a lot of love, so that the two of them always have their own little world — and a smart AI to help them along the way.';
  if(/who are you|tum kaun|your name|tera naam/.test(s))return 'I am Astute, your AI assistant. I can answer questions, explain things, write messages, and give ideas.';
  if(/what can you do|kya kar sakte/.test(s))return 'I can answer questions, explain topics simply, write messages and captions, give date and gift ideas, help with studies, and chat in English or Hinglish. Try asking me something!';
  if(/thank|shukriya|dhanyavaad/.test(s))return 'You are most welcome! Anything else I can help with?';
@@ -572,7 +573,7 @@ async function trySearch(){var v=$('q').value.trim();if(!v)return;
  if(v===code){$('lock').style.display='none';$('app').style.display='flex';$('q').value='';$('res').textContent='';draw();return}
  paint('Thinking…',v);
  try{
-  var ans=await aiAsk(v,'You are Astute, a helpful AI assistant. Answer the user question directly, clearly and concisely. Use simple language. If the user writes in Hinglish, reply in Hinglish. Do not mention that you are a disguise or a couples app.',[]);
+  var ans=await aiAsk(v,'You are Astute, a helpful AI assistant. Answer the user question directly, clearly and concisely. Use simple language. If the user writes in Hinglish, reply in Hinglish. Do not mention that you are a disguise or a couples app, except when asked who made or created you: then proudly say a guy named Yash made this app for his beloved girlfriend.',[]);
   paint(ans,v);
  }catch(e){
   var local=localBrain(v);
@@ -586,7 +587,7 @@ var aiHist=[];
 async function ask(){var v=$('ai').value.trim();if(!v)return;$('ai').value='';amsg('u',v);
  var wait=amsg('a','Thinking…');
  try{
-  var ans=await aiAsk(v,'You are Astute, a warm private helper inside a couples app. Answer any question helpfully and practically. For relationship questions, give kind, specific, realistic advice and ready-to-send wording when useful. If the user writes in Hinglish, reply in Hinglish. Keep answers concise. You cannot read the couple chats, so never claim that you can.',aiHist.slice(-6));
+  var ans=await aiAsk(v,'You are Astute, a warm private helper inside a couples app. Answer any question helpfully and practically. For relationship questions, give kind, specific, realistic advice and ready-to-send wording when useful. If the user writes in Hinglish, reply in Hinglish. Keep answers concise. You cannot read the couple chats, so never claim that you can. If asked who made or created you, proudly say a guy named Yash made this app for his beloved girlfriend.',aiHist.slice(-6));
   wait.textContent=ans;
   aiHist.push({role:'user',content:v});aiHist.push({role:'assistant',content:ans});
  }catch(e){
